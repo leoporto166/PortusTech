@@ -11,6 +11,7 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{height:100%;background:#04241A;color:#F3F8F5;font-family:'Inter',system-ui,sans-serif}
 #topo{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#04241A 0%,#0b4143 62%,#2a7f80 100%)}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -44,6 +45,116 @@ html,body{height:100%;background:#04241A;color:#F3F8F5;font-family:'Inter',syste
   .slogan{letter-spacing:.2em;font-size:11px;margin:16px 0 12px}
   .veu{background:linear-gradient(180deg,rgba(4,36,26,.55) 0%,rgba(4,36,26,0) 22%,rgba(4,36,26,.35) 45%,rgba(4,36,26,.9) 100%)}
 }
+
+
+/* Degradê fixo na borda inferior da animação — dissolve a água para o fundo do site */
+#topo::before{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(180px,28vh,320px);z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 0%,rgba(4,36,26,.3) 35%,rgba(4,36,26,.8) 72%,#04241A 100%)}
+
+/* Parallax de saída: a câmera da animação recua enquanto a página rola */
+#topo{transition:none}
+#topo.saindo{pointer-events:none}
+#topo.saindo #scene{transition:opacity 0.6s}
+
+/* Estilo editorial: linhas diagonais e grades geométricas */
+.editorial-bg{
+  background-color:#04241A;
+  background-image:
+    linear-gradient(135deg,rgba(61,180,224,.06) 1px,transparent 1px),
+    linear-gradient(45deg,rgba(61,180,224,.04) 1px,transparent 1px);
+  background-size:80px 80px,80px 80px;
+}
+.editorial-lines{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.editorial-lines::before{
+  content:"";position:absolute;
+  top:-200px;right:-100px;
+  width:600px;height:600px;
+  border:1px solid rgba(61,180,224,.12);
+  border-radius:50%;
+  transform:rotate(-15deg);
+}
+.editorial-lines::after{
+  content:"";position:absolute;
+  bottom:-150px;left:-80px;
+  width:400px;height:400px;
+  border:1px solid rgba(0,107,63,.18);
+  transform:rotate(20deg);
+}
+
+/* Cortina única cobrindo os 3 cards juntos */
+.grid-cortina-wrap{position:relative;overflow:hidden}
+.cortina-unica{
+  position:absolute;inset:0;z-index:10;
+  background:#04241A;
+  transform:scaleX(1);transform-origin:left;
+  transition:transform 1.1s cubic-bezier(.77,0,.18,1);
+  pointer-events:none
+}
+.grid-cortina-wrap.visivel .cortina-unica{transform:scaleX(0);transform-origin:right}
+
+/* Cards expansíveis: altura fixa, extra flutua por cima via scroll interno */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;transition:grid-template-columns .6s cubic-bezier(.77,0,.18,1);align-items:stretch}
+.cards-grid.expandido-0{grid-template-columns:3fr .3fr .3fr}
+.cards-grid.expandido-1{grid-template-columns:.3fr 3fr .3fr}
+.cards-grid.expandido-2{grid-template-columns:.3fr .3fr 3fr}
+.card-srv{cursor:pointer;height:480px;position:relative;overflow:hidden}
+/* Conteúdo dos espremidos some */
+.cards-grid[class*="expandido"] .card-srv:not(.ativo) .card-conteudo{opacity:0;transition:opacity .2s}
+.card-srv .card-conteudo{transition:opacity .4s .2s;overflow-y:auto;height:100%}
+/* Extra: scroll interno, sem mudar a altura do card */
+.card-srv .card-extra{max-height:0;overflow:hidden;opacity:0;transition:max-height .55s ease,opacity .3s}
+.card-srv.ativo .card-extra{max-height:260px;opacity:1;transition:max-height .6s ease,opacity .4s .3s}
+.card-srv .card-hint{font-size:.78rem;color:rgba(191,230,211,.5);letter-spacing:.12em;margin-top:12px}
+.card-srv.ativo .card-hint{display:none}
+@media(max-width:700px){
+  .cards-grid,.cards-grid.expandido-0,.cards-grid.expandido-1,.cards-grid.expandido-2{grid-template-columns:1fr}
+  .card-srv{height:380px}
+}
+
+/* Hover no subtítulo e alinhamento da seção */
+.card-conteudo::-webkit-scrollbar{display:none}
+
+/* Glassmorphism tabs */
+.abas-wrap{display:flex;justify-content:center;margin-bottom:0}
+.abas{display:inline-flex;gap:4px;margin-bottom:32px;background:rgba(0,107,63,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(0,107,63,.35);border-radius:999px;padding:4px}
+.aba{padding:9px 20px;text-align:center;cursor:pointer;font-family:'Inter',system-ui,sans-serif;font-size:.82rem;font-weight:600;color:rgba(191,230,211,.7);background:transparent;border:none;border-radius:999px;transition:all .3s;letter-spacing:.04em;white-space:nowrap}
+.aba:hover{color:#F3F8F5;background:rgba(0,107,63,.2)}
+.aba.ativa{color:#F3F8F5;background:rgba(0,107,63,.55);box-shadow:0 0 24px rgba(0,107,63,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+/* Cards de preço — estilo claro */
+.preco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch;padding-top:14px}
+.preco-card{background:rgba(243,248,245,.06);border:1px solid rgba(243,248,245,.1);border-radius:16px;padding:36px 28px;position:relative;transition:border-color .3s,background .3s;display:flex;flex-direction:column}
+.preco-card:hover{border-color:rgba(61,180,224,.4);background:rgba(243,248,245,.09)}
+.preco-card.destaque{background:rgba(0,107,63,.18);border-color:rgba(0,107,63,.5);overflow:visible}
+.preco-card.destaque:hover{border-color:#006B3F}
+.preco-card .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#04241A;background:#BFE6D3;padding:4px 14px;border-radius:999px;white-space:nowrap}
+.preco-card .icone{font-size:1.4rem;margin-bottom:16px;opacity:.8}
+.preco-card h4{font-size:1.1rem;font-weight:700;color:#F3F8F5;margin-bottom:6px}
+.preco-card .desc{color:rgba(191,230,211,.75);font-size:.87rem;line-height:1.6;margin-bottom:12px}
+.preco-card .preco-riscado{font-size:.85rem;color:rgba(191,230,211,.5);text-decoration:line-through;margin-bottom:2px}
+.preco-card .preco{font-size:2.1rem;font-weight:700;color:#F3F8F5;line-height:1;margin-bottom:4px}
+.preco-card .preco small{font-size:.85rem;font-weight:400;opacity:.65}
+.preco-card .prazo{font-size:.78rem;color:rgba(191,230,211,.5);margin-bottom:24px}
+.preco-card ul{list-style:none;padding:0;margin:0 0 20px;border-top:1px solid rgba(243,248,245,.08);padding-top:20px}
+.preco-card ul li{color:rgba(191,230,211,.85);font-size:.85rem;padding:6px 0;display:flex;gap:10px;align-items:flex-start}
+.preco-card ul li::before{content:"✓";color:#3DB4E0;flex:none;font-size:.78rem;margin-top:2px}
+.btn-preco{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center;background:#006B3F;color:#F3F8F5;font-weight:700;font-size:.9rem;text-decoration:none;padding:14px 20px;border-radius:12px;border:1px solid #1d9a67;box-sizing:border-box;transition:transform .2s,box-shadow .2s,background .2s;margin-top:auto;cursor:pointer}
+.btn-preco:hover{transform:scale(1.04);box-shadow:0 0 28px rgba(0,107,63,.6),0 0 8px rgba(0,107,63,.4);background:#008750}
+
+.btn-preco:hover{background:rgba(243,248,245,.13);border-color:rgba(243,248,245,.22)}
+.preco-card.destaque .btn-preco{background:#006B3F;border-color:#1d9a67}
+.preco-card.destaque .btn-preco:hover{background:#008750}
+.btn-preco.ghost{background:transparent;border:1px solid rgba(61,180,224,.35);color:#3DB4E0}
+.btn-preco.ghost:hover{background:rgba(61,180,224,.08)}
+[data-painel]{display:none}
+[data-painel].ativo{display:block}
+.preco-card .desc{min-height:3.6em}
+.preco-card .preco-riscado{min-height:1.2em}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#006B3F;color:#F3F8F5;font-weight:600;font-size:1rem;text-decoration:none;padding:15px 34px;border-radius:999px;border:1px solid #1d9a67;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+.btn-wa:hover{transform:scale(1.04);box-shadow:0 0 28px rgba(0,107,63,.6),0 0 8px rgba(0,107,63,.4);background:#008750}
+.btn-sm-wa{display:inline-flex;align-items:center;gap:8px;background:#006B3F;color:#F3F8F5;font-weight:600;font-size:.85rem;text-decoration:none;padding:11px 24px;border-radius:999px;border:1px solid #1d9a67;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-sm-wa:hover{transform:scale(1.04);box-shadow:0 0 20px rgba(0,107,63,.5);background:#008750}
 </style>
 </head>
 <body>
@@ -53,19 +164,168 @@ html,body{height:100%;background:#04241A;color:#F3F8F5;font-family:'Inter',syste
 
   <header class="topbar">
     <a class="logo" href="#">PORTUS <span>TECH</span></a>
-    <a class="btn btn-verde" href="#orcamento">Pedir orçamento</a>
+    <a class="btn-wa" href="https://wa.me/5562982616305?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Portus%20Tech%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Falar com a gente no WhatsApp</a>
   </header>
 
   <main class="hero">
     <h1>Portus <span>Tech</span></h1>
     <div class="slogan">Seu negócio no porto certo</div>
-    <p>Sites, cardápios digitais e sistemas sob medida para o que o seu negócio precisar.</p>
     <div class="acoes">
-      <a class="btn btn-verde" href="#orcamento">Pedir orçamento</a>
-      <a class="btn btn-borda" href="#servicos">Ver o que fazemos</a>
+      <a class="btn-wa" href="https://wa.me/5562982616305?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Portus%20Tech%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Falar com a gente no WhatsApp</a>
+      <a class="btn btn-borda" href="#planos">Ver planos</a>
     </div>
   </main>
 </div>
+<section id="servicos" class="editorial-bg" style="position:relative;padding:clamp(100px,14vw,180px) clamp(20px,5vw,72px) clamp(72px,10vw,140px);min-height:100vh;margin-top:-1px;background:linear-gradient(to bottom,transparent 0%,#04241A 15%)">
+  <div class="editorial-lines"></div>
+  <div style="max-width:1180px;margin:0 auto;position:relative;z-index:1">
+
+
+
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.8rem,2.8vw,2.7rem);color:#F3F8F5;line-height:1.1;text-align:center;margin:0 auto clamp(56px,8vw,100px)">Presença digital sob medida <span style="color:#3DB4E0">para qualquer negócio</span></h2>
+
+    <div class="grid-cortina-wrap"><div class="cortina-unica"></div>
+    <div class="cards-grid" id="cardsGrid">
+
+      <div class="card-srv" style="background:#07302a" onclick="expandCard(0)">
+        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=70&auto=format" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(4,36,26,.92) 40%,rgba(4,36,26,.1) 100%)"></div>
+        <div class="card-conteudo" style="position:relative;z-index:1;padding:48px 36px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow-y:auto">
+          <span style="display:inline-block;width:28px;height:1px;background:#3DB4E0;margin-bottom:18px"></span>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#F3F8F5;margin-bottom:12px">Sites</h3>
+          <p style="color:#BFE6D3;font-size:.95rem;line-height:1.65;max-width:28ch">Do projeto à publicação. Aparece no Google, funciona no celular, passa credibilidade.</p>
+          <p class="card-hint">Clique para saber mais</p>
+          <div class="card-extra">
+            <div style="margin-top:24px;border-top:1px solid rgba(61,180,224,.2);padding-top:24px">
+              <p style="color:#BFE6D3;font-size:.9rem;line-height:1.7;margin-bottom:16px"><strong style="color:#F3F8F5">Como funciona:</strong> você nos conta sobre o negócio, a gente monta o layout e publica. Em até 7 dias o site está no ar com domínio próprio.</p>
+              <p style="color:#BFE6D3;font-size:.9rem;line-height:1.7;margin-bottom:20px"><strong style="color:#F3F8F5">Exemplos:</strong> landing pages, portfólios, sites institucionais, páginas de produto.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><a href="{wa}Quero%20um%20site" target="_blank" style="display:inline-block;background:#006B3F;color:#F3F8F5;font-size:.85rem;font-weight:600;text-decoration:none;padding:11px 24px;border-radius:999px;border:1px solid #1d9a67" onmouseover="this.style.background='#008750'" onmouseout="this.style.background='#006B3F'"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex:none;vertical-align:middle;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>Falar com a gente no WhatsApp</a><span onclick="event.stopPropagation();expandCard(-1)" style="font-size:.78rem;color:rgba(191,230,211,.55);letter-spacing:.1em;cursor:pointer;white-space:nowrap">Clique para fechar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-srv" style="background:#083428" onclick="expandCard(1)">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=70&auto=format" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(4,36,26,.92) 40%,rgba(4,36,26,.1) 100%)"></div>
+        <div class="card-conteudo" style="position:relative;z-index:1;padding:48px 36px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow-y:auto">
+          <span style="display:inline-block;width:28px;height:1px;background:#3DB4E0;margin-bottom:18px"></span>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#F3F8F5;margin-bottom:12px">Cardápio digital</h3>
+          <p style="color:#BFE6D3;font-size:.95rem;line-height:1.65;max-width:28ch">QR Code na mesa. Atualiza preços e pratos quando quiser — sem custo extra.</p>
+          <p class="card-hint">Clique para saber mais</p>
+          <div class="card-extra">
+            <div style="margin-top:24px;border-top:1px solid rgba(61,180,224,.2);padding-top:24px">
+              <p style="color:#BFE6D3;font-size:.9rem;line-height:1.7;margin-bottom:16px"><strong style="color:#F3F8F5">Como funciona:</strong> o cliente escaneia o QR Code com o celular e vê o cardápio atualizado. Você edita pelo painel quando quiser.</p>
+              <p style="color:#BFE6D3;font-size:.9rem;line-height:1.7;margin-bottom:20px"><strong style="color:#F3F8F5">Exemplos:</strong> bares, restaurantes, lanchonetes, pizzarias, cafeterias.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><a href="{wa}Quero%20um%20card%C3%A1pio%20digital" target="_blank" style="display:inline-block;background:#006B3F;color:#F3F8F5;font-size:.85rem;font-weight:600;text-decoration:none;padding:11px 24px;border-radius:999px;border:1px solid #1d9a67" onmouseover="this.style.background='#008750'" onmouseout="this.style.background='#006B3F'"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex:none;vertical-align:middle;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>Falar com a gente no WhatsApp</a><span onclick="event.stopPropagation();expandCard(-1)" style="font-size:.78rem;color:rgba(191,230,211,.55);letter-spacing:.1em;cursor:pointer;white-space:nowrap">Clique para fechar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-srv" style="background:#062e24" onclick="expandCard(2)">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=70&auto=format" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.52">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(4,36,26,.92) 40%,rgba(4,36,26,.1) 100%)"></div>
+        <div class="card-conteudo" style="position:relative;z-index:1;padding:48px 36px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;overflow-y:auto">
+          <span style="display:inline-block;width:28px;height:1px;background:#3DB4E0;margin-bottom:18px"></span>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#F3F8F5;margin-bottom:12px">Sistemas sob medida</h3>
+          <p style="color:#BFE6D3;font-size:.95rem;line-height:1.65;max-width:28ch">Gestão feita do jeito que o seu negócio funciona — não o contrário.</p>
+          <p class="card-hint">Clique para saber mais</p>
+          <div class="card-extra">
+            <div style="margin-top:24px;border-top:1px solid rgba(61,180,224,.2);padding-top:24px">
+              <p style="color:#BFE6D3;font-size:.9rem;line-height:1.7;margin-bottom:16px"><strong style="color:#F3F8F5">Como funciona:</strong> mapeamos o processo do seu negócio e construímos uma solução sob encomenda, do jeito que você precisa.</p>
+              <p style="color:#BFE6D3;font-size:.9rem;line-height:1.7;margin-bottom:20px"><strong style="color:#F3F8F5">Exemplos:</strong> controle de pedidos, reservas online, gestão de estoque, painel administrativo.</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><a href="{wa}Quero%20um%20sistema%20sob%20medida" target="_blank" style="display:inline-block;background:#006B3F;color:#F3F8F5;font-size:.85rem;font-weight:600;text-decoration:none;padding:11px 24px;border-radius:999px;border:1px solid #1d9a67" onmouseover="this.style.background='#008750'" onmouseout="this.style.background='#006B3F'"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex:none;vertical-align:middle;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>Falar com a gente no WhatsApp</a><span onclick="event.stopPropagation();expandCard(-1)" style="font-size:.78rem;color:rgba(191,230,211,.55);letter-spacing:.1em;cursor:pointer;white-space:nowrap">Clique para fechar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div></div>
+
+    <div style="margin-top:56px">
+      <a href="{wa}Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Portus%20Tech%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" style="display:inline-block;background:#006B3F;color:#F3F8F5;font-weight:600;font-size:1rem;text-decoration:none;padding:15px 34px;border-radius:999px;border:1px solid #1d9a67;transition:background .2s" onmouseover="this.style.background='#008750'" onmouseout="this.style.background='#006B3F'"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex:none;margin-right:4px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Falar com a gente no WhatsApp →</a>
+    </div>
+
+  </div>
+</section>
+<section id="planos" style="background:#021a12;padding:clamp(72px,10vw,140px) clamp(20px,5vw,72px)">
+  <div style="max-width:1180px;margin:0 auto">
+
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.8rem,2.8vw,2.7rem);color:#F3F8F5;line-height:1.1;text-align:center;margin:0 auto 40px">Escolha o que o seu negócio precisa</h2>
+
+    <div style="display:flex;justify-content:center;margin-bottom:32px"><div class="abas" style="margin-bottom:0">
+      <button class="aba ativa" onclick="trocarAba(0)">Site</button>
+      <button class="aba" onclick="trocarAba(1)">Cardápio digital</button>
+      <button class="aba" onclick="trocarAba(2)">Sob medida</button>
+    </div></div></div></div>
+
+    <div data-painel="0" class="ativo"><div class="preco-grid"><div class="preco-card destaque"><p class="icone">🖥️</p><h4>Landing Page</h4><p class="desc">Uma página para começar a receber contatos e mostrar seus serviços.</p><p class="preco-riscado">De R$ 659</p><div class="preco">R$ 459<small> ⁹⁹ único</small></div><p class="prazo">Entrega em até 5 dias</p><ul><li>Design profissional</li><li>Otimizado para Google</li><li>Botão WhatsApp</li><li>Funciona no celular</li><li>1 rodada de ajustes</li></ul><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20uma%20Landing%20Page%20por%20R%24%20459%2C99" target="_blank">Quero este plano</a></div><div class="preco-card destaque"><p class="badge">✦ Mais popular</p><p class="icone">🌐</p><h4>Site Profissional</h4><p class="desc">Site de até 5 páginas para apresentar o negócio completo.</p><p class="preco-riscado">De R$ 1.200</p><div class="preco">R$ 990<small> único</small></div><p class="prazo">Entrega em até 7 dias</p><ul><li>Até 5 páginas</li><li>Domínio por 1 ano incluso</li><li>SEO básico</li><li>Formulário de contato</li><li>Suporte por 15 dias</li><li>2 rodadas de ajustes</li></ul><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20o%20Site%20Profissional%20por%20R%24%20990" target="_blank">Quero este plano</a></div><div class="preco-card destaque"><p class="icone">🚀</p><h4>Site Ultra</h4><p class="desc">Design exclusivo com animações, integrações e SEO avançado.</p><p class="preco-riscado">De R$ 2.100</p><div class="preco">R$ 1.799<small> único</small></div><p class="prazo">Entrega em até 15 dias</p><ul><li>Páginas ilimitadas</li><li>Design exclusivo</li><li>Integração com sistemas</li><li>SEO avançado</li><li>Suporte por 30 dias</li><li>3 rodadas de ajustes</li></ul><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20o%20Site%20Ultra%20por%20R%24%201.799" target="_blank">Quero este plano</a></div></div><div style="margin-top:16px;padding:20px 28px;background:rgba(243,248,245,.05);border:1px solid rgba(243,248,245,.1);border-radius:12px">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DB4E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div>
+        <p style="font-weight:600;color:#F3F8F5;font-size:.93rem;margin-bottom:3px">Hospedagem e manutenção</p>
+        <p style="color:rgba(191,230,211,.7);font-size:.82rem;line-height:1.5;margin-bottom:5px">HTTPS, monitoramento e até 2 pequenas alterações por mês.</p>
+        <button onclick="(function(b){var id=b.dataset.target;var d=document.getElementById(id);d.style.display=d.style.display==='none'?'block':'none';b.textContent=b.textContent==='Ler mais'?'Fechar':'Ler mais';})(this)" style="background:none;border:none;color:#3DB4E0;font-size:.78rem;cursor:pointer;padding:0;text-decoration:underline">Ler mais</button>
+      </div>
+    </div>
+    <p style="font-size:1.35rem;font-weight:700;color:#F3F8F5;white-space:nowrap;flex:none">R$ 59<small style="font-size:.82rem;font-weight:400;opacity:.7">,99/mês</small></p>
+  </div>
+  <div id="hosp-detalhe-1" style="display:none;margin-top:14px;border-top:1px solid rgba(243,248,245,.08);padding-top:14px">
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Manter o site no ar com HTTPS e monitoramento</li>
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Corrigir falhas e garantir funcionamento</li>
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Até 2 pequenas alterações por mês</li>
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Sem fidelidade</li>
+    </ul>
+  </div>
+</div></div>
+
+    <div data-painel="1"><div class="preco-grid"><div class="preco-card destaque"><p class="icone">🗂️</p><h4>Cardápio Essencial</h4><p class="desc">QR Code na mesa e cardápio atualizado pelo celular.</p><div class="preco">R$ 350<small> único</small></div><p class="prazo">Entrega em até 5 dias</p><ul><li>QR Code personalizado</li><li>Cardápio com fotos e preços</li><li>Atualização a qualquer hora</li><li>Funciona em qualquer celular</li></ul><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20o%20Card%C3%A1pio%20Essencial%20por%20R%24%20350" target="_blank">Quero este plano</a></div><div class="preco-card destaque"><p class="badge">✦ Mais popular</p><p class="icone">📋</p><h4>Cardápio Gestão</h4><p class="desc">Profissionaliza o atendimento com painel de gestão completo.</p><div class="preco">R$ 600<small> único</small></div><p class="prazo">Entrega em até 7 dias</p><ul><li>Tudo do Essencial</li><li>Painel de gestão</li><li>Categorias e filtros</li><li>Destaque de promoções</li><li>Suporte por 15 dias</li></ul><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20o%20Card%C3%A1pio%20Gest%C3%A3o%20por%20R%24%20600" target="_blank">Quero este plano</a></div><div class="preco-card destaque"><p class="icone">⚙️</p><h4>Cardápio Completo</h4><p class="desc">Cardápio, reservas, pedidos e integração com seu processo.</p><div class="preco">R$ 990<small> único</small></div><p class="prazo">Entrega em até 10 dias</p><ul><li>Tudo do Gestão</li><li>Reserva de mesa</li><li>Suporte por 30 dias</li></ul><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20o%20Card%C3%A1pio%20Completo%20por%20R%24%20990" target="_blank">Quero este plano</a></div></div><div style="margin-top:16px;padding:20px 28px;background:rgba(243,248,245,.05);border:1px solid rgba(243,248,245,.1);border-radius:12px">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3DB4E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div>
+        <p style="font-weight:600;color:#F3F8F5;font-size:.93rem;margin-bottom:3px">Hospedagem e manutenção</p>
+        <p style="color:rgba(191,230,211,.7);font-size:.82rem;line-height:1.5;margin-bottom:5px">HTTPS, monitoramento e até 2 pequenas alterações por mês.</p>
+        <button onclick="(function(b){var id=b.dataset.target;var d=document.getElementById(id);d.style.display=d.style.display==='none'?'block':'none';b.textContent=b.textContent==='Ler mais'?'Fechar':'Ler mais';})(this)" data-target="hosp-detalhe-0" data-target="hosp-detalhe-1" style="background:none;border:none;color:#3DB4E0;font-size:.78rem;cursor:pointer;padding:0;text-decoration:underline">Ler mais</button>
+      </div>
+    </div>
+    <p style="font-size:1.35rem;font-weight:700;color:#F3F8F5;white-space:nowrap;flex:none">R$ 59<small style="font-size:.82rem;font-weight:400;opacity:.7">,99/mês</small></p>
+  </div>
+  <div id="hosp-detalhe-0" style="display:none;margin-top:14px;border-top:1px solid rgba(243,248,245,.08);padding-top:14px">
+    <ul style="list-style:none;padding:0;margin:0">
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Manter o site no ar com HTTPS e monitoramento</li>
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Corrigir falhas e garantir funcionamento</li>
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Até 2 pequenas alterações por mês</li>
+      <li style="color:rgba(191,230,211,.7);font-size:.83rem;padding:5px 0;display:flex;gap:8px"><span style="color:#3DB4E0">✓</span>Sem fidelidade</li>
+    </ul>
+  </div>
+</div></div>
+
+    <div data-painel="2"><div class="preco-grid" style="grid-template-columns:minmax(0,520px);justify-content:center"><div class="preco-card" style="text-align:center;max-width:520px;margin:0 auto"><p class="icone" style="font-size:2rem">🛠️</p><h4 style="font-size:1.5rem;margin-bottom:16px">Sistema sob medida</h4><p style="color:rgba(191,230,211,.85);font-size:1rem;line-height:1.75;margin-bottom:8px">Feito do jeito que o seu negócio funciona.</p><p style="color:rgba(191,230,211,.7);font-size:.95rem;line-height:1.7;margin-bottom:28px">Entendemos o que você precisa e fechamos o orçamento diretamente com você.</p><a class="btn-preco" href="https://wa.me/5562982616305?text=Quero%20um%20sistema%20sob%20medida" target="_blank" style="justify-content:center;background:#006B3F;border-color:#1d9a67;max-width:320px;margin:0 auto;gap:8px"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Falar com a gente no WhatsApp</a></div></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contato" style="background:#021a12;padding:clamp(72px,10vw,130px) clamp(20px,5vw,72px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.2rem,4.6vw,4rem);color:#F3F8F5;line-height:1.05;max-width:16ch;margin-bottom:20px">Pronto para colocar seu negócio no porto certo?</h2>
+    
+    <a href="https://wa.me/5562982616305?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Portus%20Tech%20e%20quero%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" style="display:inline-block;background:#006B3F;color:#F3F8F5;font-weight:600;font-size:1rem;text-decoration:none;padding:15px 34px;border-radius:999px;border:1px solid #1d9a67"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex:none;vertical-align:middle;margin-right:8px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.857L.057 23.882a.5.5 0 0 0 .613.613l6.054-1.49A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.426l-.36-.214-3.733.918.944-3.645-.234-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>Falar com a gente no WhatsApp</a>
+  </div>
+</section>
+
+<footer style="background:#021a12;color:#BFE6D3;padding:28px clamp(20px,5vw,72px);font-size:.92rem;border-top:1px solid #0a3a30">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px">
+    <span>© 2026 Portus Tech — Leonardo Porto</span>
+    <span>Goiânia, GO</span>
+  </div>
+</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Water.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -973,6 +1233,68 @@ html,body{height:100%;background:#04241A;color:#F3F8F5;font-family:'Inter',syste
   }
   document.addEventListener('visibilitychange', function(){ running = !document.hidden; });
   window.__portus = { setT: function(v){ T = v; }, ship: ship, moon: moon, camera: camera };
+
+  /* Parallax de saída: escurece e afasta a câmera conforme a página rola */
+  var overlay = document.createElement('div');
+  overlay.style.cssText='position:absolute;inset:0;z-index:4;pointer-events:none;background:#04241A;opacity:0;transition:opacity 0.1s linear';
+  hero.appendChild(overlay);
+  function onScroll(){
+    var scrolled = window.scrollY;
+    var heroH = hero.offsetHeight;
+    var prog = Math.min(1, scrolled / (heroH * 0.65));
+    overlay.style.opacity = prog;
+    // afasta a câmera suavemente
+    if(camera && camera.userData){
+      var extra = prog * 55;
+      camera.position.z = (camera.userData.dist - 4) + extra;
+      camera.updateProjectionMatrix && camera.updateProjectionMatrix();
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+
+  /* Cortina única: abre com animação, fecha instantaneamente */
+  (function(){
+    var wrap=document.querySelector('.grid-cortina-wrap');
+    var veu=document.querySelector('.cortina-unica');
+    if(!wrap||!veu)return;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          veu.style.transition='transform 1.1s cubic-bezier(.77,0,.18,1)';
+          wrap.classList.add('visivel');
+        } else {
+          veu.style.transition='none';
+          wrap.classList.remove('visivel');
+        }
+      });
+    },{threshold:0.1});
+    io.observe(wrap);
+  })();
+
+
+  /* Cards expansíveis: grid de colunas, espremidos mostram só foto */
+  window.expandCard=function(i){
+    var g=document.getElementById('cardsGrid');
+    if(!g)return;
+    var cards=Array.from(g.querySelectorAll('.card-srv'));
+    if(i<0){cards.forEach(function(c){c.classList.remove('ativo');});g.className='cards-grid';return;}
+    var jaAtivo=cards[i].classList.contains('ativo');
+    cards.forEach(function(c){c.classList.remove('ativo');});
+    if(jaAtivo){
+      g.className='cards-grid';
+    } else {
+      cards[i].classList.add('ativo');
+      g.className='cards-grid expandido-'+i;
+    }
+  };
+
+
+  window.trocarAba=function(i){
+    document.querySelectorAll('.aba').forEach(function(a,idx){a.classList.toggle('ativa',idx===i);});
+    document.querySelectorAll('[data-painel]').forEach(function(p,idx){p.classList.toggle('ativo',idx===i);});
+  };
+
 })();
 </script>
 </body>

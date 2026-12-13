@@ -1,0 +1,8 @@
+{
+  "name": "portus-tech",
+  "version": "1.0.0",
+  "description": "Site institucional Portus Tech",
+  "scripts": {
+    "dev": "npx serve . -l 3000"
+  }
+}
