@@ -1,0 +1,4 @@
+#contato{padding-top:clamp(72px,10vw,130px);padding-bottom:clamp(72px,10vw,130px)}
+#contato h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.2rem,4.6vw,4rem);color:#F3F8F5;line-height:1.05;max-width:16ch;margin-bottom:20px}
+footer{background:#021a12;color:#BFE6D3;padding:28px clamp(20px,5vw,72px);font-size:.92rem;border-top:1px solid #0a3a30}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}

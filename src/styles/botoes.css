@@ -1,0 +1,4 @@
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:#006B3F;color:#F3F8F5;font-weight:600;font-size:1rem;text-decoration:none;padding:15px 34px;border-radius:999px;border:1px solid #1d9a67;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+.btn-wa:hover{transform:scale(1.04);box-shadow:0 0 28px rgba(0,107,63,.6),0 0 8px rgba(0,107,63,.4);background:#008750}
+.btn-sm-wa{display:inline-flex;align-items:center;gap:8px;background:#006B3F;color:#F3F8F5;font-weight:600;font-size:.85rem;text-decoration:none;padding:11px 24px;border-radius:999px;border:1px solid #1d9a67;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-sm-wa:hover{transform:scale(1.04);box-shadow:0 0 20px rgba(0,107,63,.5);background:#008750}

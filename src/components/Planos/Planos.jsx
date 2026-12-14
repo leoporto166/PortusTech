@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import PrecoCard from './PrecoCard.jsx';
+import SobMedida from './SobMedida.jsx';
+import Hospedagem from './Hospedagem.jsx';
+import { SITES, CARDAPIOS } from '../../data/planos.js';
+
+const ABAS = ['Site', 'Cardápio digital', 'Sob medida'];
+
+function ListaPlanos({ planos }) {
+  return (
+    <>
+      <div className="preco-grid">
+        {planos.map((plano) => <PrecoCard key={plano.nome} plano={plano} />)}
+      </div>
+      <Hospedagem />
+    </>
+  );
+}
+
+export default function Planos() {
+  const [aba, setAba] = useState(0);
+  const paineis = [<ListaPlanos planos={SITES} />, <ListaPlanos planos={CARDAPIOS} />, <SobMedida />];
+
+  return (
+    <section id="planos">
+      <div className="container">
+        <h2 className="titulo-secao">Escolha o que o seu negócio precisa</h2>
+        <div className="abas-wrap">
+          <div className="abas">
+            {ABAS.map((nome, i) => (
+              <button key={nome} type="button" className={aba === i ? 'aba ativa' : 'aba'} onClick={() => setAba(i)}>
+                {nome}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      {paineis.map((painel, i) => (
+        <div key={ABAS[i]} data-painel={i} className={aba === i ? 'ativo' : undefined}>{painel}</div>
+      ))}
+    </section>
+  );
+}

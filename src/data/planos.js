@@ -1,0 +1,77 @@
+export const SITES = [
+  {
+    icone: '🖥️',
+    nome: 'Landing Page',
+    descricao: 'Uma página para começar a receber contatos e mostrar seus serviços.',
+    de: 'De R$ 659',
+    preco: 'R$ 459',
+    sufixo: ' ⁹⁹ único',
+    prazo: 'Entrega em até 5 dias',
+    itens: ['Design profissional', 'Otimizado para Google', 'Botão WhatsApp', 'Funciona no celular', '1 rodada de ajustes'],
+    mensagem: 'Quero uma Landing Page por R$ 459,99',
+  },
+  {
+    icone: '🌐',
+    nome: 'Site Profissional',
+    descricao: 'Site de até 5 páginas para apresentar o negócio completo.',
+    de: 'De R$ 1.200',
+    preco: 'R$ 990',
+    sufixo: ' único',
+    prazo: 'Entrega em até 7 dias',
+    itens: ['Até 5 páginas', 'Domínio por 1 ano incluso', 'SEO básico', 'Formulário de contato', 'Suporte por 15 dias', '2 rodadas de ajustes'],
+    mensagem: 'Quero o Site Profissional por R$ 990',
+    popular: true,
+  },
+  {
+    icone: '🚀',
+    nome: 'Site Ultra',
+    descricao: 'Design exclusivo com animações, integrações e SEO avançado.',
+    de: 'De R$ 2.100',
+    preco: 'R$ 1.799',
+    sufixo: ' único',
+    prazo: 'Entrega em até 15 dias',
+    itens: ['Páginas ilimitadas', 'Design exclusivo', 'Integração com sistemas', 'SEO avançado', 'Suporte por 30 dias', '3 rodadas de ajustes'],
+    mensagem: 'Quero o Site Ultra por R$ 1.799',
+  },
+];
+
+export const CARDAPIOS = [
+  {
+    icone: '🗂️',
+    nome: 'Cardápio Essencial',
+    descricao: 'QR Code na mesa e cardápio atualizado pelo celular.',
+    preco: 'R$ 350',
+    sufixo: ' único',
+    prazo: 'Entrega em até 5 dias',
+    itens: ['QR Code personalizado', 'Cardápio com fotos e preços', 'Atualização a qualquer hora', 'Funciona em qualquer celular'],
+    mensagem: 'Quero o Cardápio Essencial por R$ 350',
+  },
+  {
+    icone: '📋',
+    nome: 'Cardápio Gestão',
+    descricao: 'Profissionaliza o atendimento com painel de gestão completo.',
+    preco: 'R$ 600',
+    sufixo: ' único',
+    prazo: 'Entrega em até 7 dias',
+    itens: ['Tudo do Essencial', 'Painel de gestão', 'Categorias e filtros', 'Destaque de promoções', 'Suporte por 15 dias'],
+    mensagem: 'Quero o Cardápio Gestão por R$ 600',
+    popular: true,
+  },
+  {
+    icone: '⚙️',
+    nome: 'Cardápio Completo',
+    descricao: 'Cardápio, reservas, pedidos e integração com seu processo.',
+    preco: 'R$ 990',
+    sufixo: ' único',
+    prazo: 'Entrega em até 10 dias',
+    itens: ['Tudo do Gestão', 'Reserva de mesa', 'Suporte por 30 dias'],
+    mensagem: 'Quero o Cardápio Completo por R$ 990',
+  },
+];
+
+export const HOSPEDAGEM_ITENS = [
+  'Manter o site no ar com HTTPS e monitoramento',
+  'Corrigir falhas e garantir funcionamento',
+  'Até 2 pequenas alterações por mês',
+  'Sem fidelidade',
+];

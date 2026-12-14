@@ -1,0 +1,12 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{height:100%;background:#04241A;color:#F3F8F5;font-family:'Inter',system-ui,sans-serif}
+#topo{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#04241A 0%,#0b4143 62%,#2a7f80 100%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* Degradê para dar leitura ao texto, do lado esquerdo */
+.veu{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,36,26,.88) 0%,rgba(4,36,26,.55) 38%,rgba(4,36,26,0) 62%),linear-gradient(180deg,rgba(4,36,26,.55) 0%,rgba(4,36,26,0) 22%)}
+
+.topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,56px)}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.32em;color:#F3F8F5;text-decoration:none}
+.logo span{color:#3DB4E0}
