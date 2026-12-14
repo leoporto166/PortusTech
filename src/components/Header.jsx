@@ -6,7 +6,7 @@ import { MSG_ORCAMENTO } from '../data/contato.js';
 const SECOES = [
   { id: 'servicos', nome: 'Serviços' },
   { id: 'planos', nome: 'Planos' },
-  { id: 'projetos', nome: 'Projetos' },
+  // { id: 'projetos', nome: 'Projetos' },
   { id: 'depoimentos', nome: 'Clientes' },
   { id: 'contato', nome: 'Contato' },
 ];
