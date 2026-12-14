@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PrecoCard from './PrecoCard.jsx';
 import SobMedida from './SobMedida.jsx';
 import Hospedagem from './Hospedagem.jsx';
+import SpotlightShader from './SpotlightShader.jsx';
 import { SITES, CARDAPIOS } from '../../data/planos.js';
 
 const ABAS = ['Site', 'Cardápio digital', 'Sob medida'];
@@ -23,21 +24,27 @@ export default function Planos() {
 
   return (
     <section id="planos">
-      <div className="container">
-        <h2 className="titulo-secao">Escolha o que o seu negócio precisa</h2>
-        <div className="abas-wrap">
-          <div className="abas">
-            {ABAS.map((nome, i) => (
-              <button key={nome} type="button" className={aba === i ? 'aba ativa' : 'aba'} onClick={() => setAba(i)}>
-                {nome}
-              </button>
-            ))}
+      {/* Fundo animado — fica atrás de tudo na seção */}
+      <SpotlightShader />
+
+      {/* Conteúdo — z-index 1 para ficar sobre o shader */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <div className="container">
+          <h2 className="titulo-secao">Escolha o que o seu negócio precisa</h2>
+          <div className="abas-wrap">
+            <div className="abas">
+              {ABAS.map((nome, i) => (
+                <button key={nome} type="button" className={aba === i ? 'aba ativa' : 'aba'} onClick={() => setAba(i)}>
+                  {nome}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
+        {paineis.map((painel, i) => (
+          <div key={ABAS[i]} data-painel={i} className={aba === i ? 'ativo' : undefined}>{painel}</div>
+        ))}
       </div>
-      {paineis.map((painel, i) => (
-        <div key={ABAS[i]} data-painel={i} className={aba === i ? 'ativo' : undefined}>{painel}</div>
-      ))}
     </section>
   );
 }

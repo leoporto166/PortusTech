@@ -15,9 +15,8 @@
 .preco-card h4{font-size:1.1rem;font-weight:700;color:#F3F8F5;margin-bottom:6px}
 .preco-card .desc{color:rgba(191,230,211,.75);font-size:.87rem;line-height:1.6;margin-bottom:12px}
 .preco-card .preco-riscado{font-size:.85rem;color:rgba(191,230,211,.5);text-decoration:line-through;margin-bottom:2px}
-.preco-card .preco{font-size:2.1rem;font-weight:700;color:#F3F8F5;line-height:1;margin-bottom:4px}
+.preco-card .preco{font-size:2.1rem;font-weight:700;color:#F3F8F5;line-height:1;margin-bottom:24px}
 .preco-card .preco small{font-size:.85rem;font-weight:400;opacity:.65}
-.preco-card .prazo{font-size:.78rem;color:rgba(191,230,211,.5);margin-bottom:24px}
 .preco-card ul{list-style:none;padding:0;margin:0 0 20px;border-top:1px solid rgba(243,248,245,.08);padding-top:20px}
 .preco-card ul li{color:rgba(191,230,211,.85);font-size:.85rem;padding:6px 0;display:flex;gap:10px;align-items:flex-start}
 .preco-card ul li::before{content:"✓";color:#3DB4E0;flex:none;font-size:.78rem;margin-top:2px}
@@ -36,6 +35,8 @@
 
 /* Seção de planos */
 #planos,#contato{background:#021a12;padding:clamp(72px,10vw,140px) clamp(20px,5vw,72px)}
+#planos{position:relative;padding-bottom:clamp(32px,4vw,56px)}
+/* conteúdo dos planos fica acima do spotlight */
 #planos .titulo-secao{margin-bottom:40px}
 .abas-wrap{margin-bottom:32px}
 .abas-wrap .abas{margin-bottom:0}

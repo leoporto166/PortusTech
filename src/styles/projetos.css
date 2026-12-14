@@ -1,0 +1,254 @@
+/* ── Seção Projetos ── */
+#projetos {
+  background: #021a12;
+  padding: clamp(32px,4vw,56px) 0;
+  overflow: hidden;
+}
+#projetos .titulo-secao {
+  margin: 0 auto 12px;
+  padding: 0 clamp(20px,5vw,72px);
+}
+.proj-subtitulo {
+  text-align: center;
+  color: rgba(191,230,211,.65);
+  font-size: .95rem;
+  margin-bottom: clamp(48px,7vw,80px);
+  padding: 0 clamp(20px,5vw,72px);
+}
+
+/* Palco */
+.proj-palco {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 360px;         /* acompanha a altura do card no desktop (definido via JS) */
+  position: relative;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.proj-trilho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Card — largura/altura vêm de style inline (JS), responsivas por faixa de tela */
+.proj-card {
+  position: absolute;
+  border-radius: 20px;
+  /* fundo escuro sólido — a opacidade da animação é controlada pelo JS */
+  background: #072e1e;
+  border: 1px solid rgba(243,248,245,.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: width .25s ease, height .25s ease;
+}
+.proj-card:hover { border-color: rgba(61,180,224,.4); }
+
+.proj-card-info {
+  padding: 18px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.proj-card-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #F3F8F5;
+  margin: 10px 0 6px;
+}
+.proj-card-desc {
+  color: rgba(191,230,211,.7);
+  font-size: .8rem;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 4px;
+}
+.proj-card-hint {
+  font-size: .72rem;
+  color: rgba(61,180,224,.7);
+  letter-spacing: .08em;
+  margin-top: 10px;
+}
+
+/* Tag */
+.proj-tag {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #04241A;
+  background: #BFE6D3;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Placeholder de imagem */
+.proj-placeholder {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(243,248,245,.07);
+  flex: none;
+}
+.proj-placeholder-txt {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+/* Controles */
+.proj-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+.proj-seta {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,248,245,.18);
+  background: rgba(243,248,245,.05);
+  color: #F3F8F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  flex: none;
+}
+.proj-seta:hover {
+  border-color: rgba(61,180,224,.5);
+  background: rgba(61,180,224,.08);
+  color: #3DB4E0;
+}
+.proj-bolinhas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proj-bolinha {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(243,248,245,.25);
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s, transform .2s;
+}
+.proj-bolinha.ativa {
+  background: #3DB4E0;
+  transform: scale(1.35);
+}
+.proj-bolinha:hover:not(.ativa) {
+  background: rgba(243,248,245,.5);
+}
+
+/* Modal */
+.proj-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,26,18,.85);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.proj-modal {
+  background: #072e1e;
+  border: 1px solid rgba(243,248,245,.12);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 440px;
+  overflow: hidden;
+  position: relative;
+}
+.proj-modal-fechar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(243,248,245,.2);
+  background: rgba(243,248,245,.06);
+  color: rgba(191,230,211,.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  transition: background .2s;
+  z-index: 1;
+}
+.proj-modal-fechar:hover { background: rgba(243,248,245,.12); }
+.proj-modal .proj-placeholder { height: 180px; }
+.proj-modal-corpo { padding: 24px 28px 28px; }
+.proj-modal-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #F3F8F5;
+  margin: 12px 0 10px;
+  line-height: 1.1;
+}
+.proj-modal-desc {
+  color: rgba(191,230,211,.8);
+  font-size: .93rem;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.proj-modal-btn {
+  display: inline-block;
+  background: #006B3F;
+  color: #F3F8F5;
+  font-weight: 600;
+  font-size: .88rem;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid #1d9a67;
+  transition: background .2s;
+}
+.proj-modal-btn:hover { background: #008750; }
+
+/* Responsivo — a altura do palco acompanha o tamanho de card definido em
+   cada faixa pelo JS (useTamanhoCard); o card em si já é redimensionado
+   via style inline, então aqui só ajustamos o espaço do palco e respiro. */
+@media (max-width: 1220px) {
+  .proj-palco { max-width: 100%; }
+}
+@media (max-width: 900px) {
+  .proj-palco { height: 360px; }
+}
+@media (max-width: 700px) {
+  .proj-palco { height: 360px; }
+  .proj-card-info { padding-bottom: 26px; }
+}
+@media (max-width: 480px) {
+  .proj-palco { height: 340px; }
+  .proj-card-info { padding-bottom: 26px; }
+}

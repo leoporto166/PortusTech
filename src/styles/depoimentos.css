@@ -1,0 +1,109 @@
+/* ── Seção de depoimentos ── */
+#depoimentos {
+  background: #021a12;
+  padding: clamp(32px,4vw,56px) 0 clamp(72px,10vw,120px);
+  overflow: hidden;
+}
+#depoimentos .titulo-secao {
+  margin: 0 auto clamp(40px,6vw,72px);
+  padding: 0 clamp(20px,5vw,72px);
+}
+
+/* Trilho infinito */
+.dep-trilho-wrap {
+  position: relative;
+  width: 100%;
+}
+.dep-fade-esq,
+.dep-fade-dir {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.dep-fade-esq {
+  left: 0;
+  background: linear-gradient(to right, #021a12, transparent);
+}
+.dep-fade-dir {
+  right: 0;
+  background: linear-gradient(to left, #021a12, transparent);
+}
+
+.dep-trilho {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: dep-rolar 38s linear infinite;
+}
+@keyframes dep-rolar {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Card individual */
+.dep-card {
+  width: 320px;
+  flex: none;
+  margin-right: 20px; /* margem no lugar de gap: o loop fecha sem salto */
+  cursor: pointer;
+  background: rgba(243,248,245,.05);
+  border: 1px solid rgba(243,248,245,.09);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: border-color .25s, background .25s;
+}
+.dep-card:hover {
+  border-color: rgba(61,180,224,.3);
+  background: rgba(243,248,245,.08);
+}
+
+.dep-texto {
+  color: rgba(191,230,211,.85);
+  font-size: .93rem;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.dep-autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dep-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .78rem;
+  color: #F3F8F5;
+  flex: none;
+  letter-spacing: .04em;
+}
+.dep-nome {
+  font-weight: 600;
+  font-size: .88rem;
+  color: #F3F8F5;
+}
+.dep-cargo {
+  font-size: .78rem;
+  color: rgba(191,230,211,.55);
+  margin-top: 2px;
+}
+
+@media (max-width: 700px) {
+  .dep-card { width: 272px; margin-right: 14px; }
+}
+
+.dep-card.selecionado {
+  border-color: #3DB4E0;
+  background: rgba(243,248,245,.1);
+}
+img.dep-avatar { object-fit: cover; }

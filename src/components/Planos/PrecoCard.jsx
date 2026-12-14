@@ -9,7 +9,6 @@ export default function PrecoCard({ plano }) {
       <p className="desc">{plano.descricao}</p>
       {plano.de && <p className="preco-riscado">{plano.de}</p>}
       <div className="preco">{plano.preco}<small>{plano.sufixo}</small></div>
-      <p className="prazo">{plano.prazo}</p>
       <ul>
         {plano.itens.map((item) => <li key={item}>{item}</li>)}
       </ul>

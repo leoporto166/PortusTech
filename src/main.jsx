@@ -5,6 +5,8 @@ import './styles/base.css';
 import './styles/hero.css';
 import './styles/servicos.css';
 import './styles/planos.css';
+import './styles/projetos.css';
+import './styles/depoimentos.css';
 import './styles/contato.css';
 import './styles/botoes.css';
 

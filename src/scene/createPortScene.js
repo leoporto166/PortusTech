@@ -22,7 +22,8 @@ export function createPortScene({ canvas, hero }) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
   catch (e) { return null; }
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  /* No celular, menos resolução: gasta menos memória de vídeo e o navegador derruba menos a cena */
+  const DPR = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
   renderer.setPixelRatio(DPR);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;

@@ -22,7 +22,7 @@ export default function CardServico({ servico, ativo, onAlternar, onFechar }) {
             <p><strong>Exemplos:</strong> {servico.exemplos}</p>
             <div className="card-acoes">
               <LinkWhatsApp className="card-wa" mensagem={servico.mensagem} onClick={(e) => e.stopPropagation()}>
-                <IconeWhatsApp tamanho={14} />Falar com a gente no WhatsApp
+                <IconeWhatsApp tamanho={14} />Falar no WhatsApp
               </LinkWhatsApp>
               <span className="card-fechar" onClick={fechar}>Clique para fechar</span>
             </div>

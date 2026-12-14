@@ -8,7 +8,7 @@ export default function Contato() {
       <div className="container">
         <h2>Pronto para colocar seu negócio no porto certo?</h2>
         <LinkWhatsApp className="btn-contato" mensagem={MSG_ORCAMENTO}>
-          <IconeWhatsApp tamanho={14} />Falar com a gente no WhatsApp
+          <IconeWhatsApp tamanho={14} />Falar no WhatsApp
         </LinkWhatsApp>
       </div>
     </section>

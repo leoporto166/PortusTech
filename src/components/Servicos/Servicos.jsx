@@ -31,7 +31,7 @@ export default function Servicos() {
         </Cortina>
         <div className="servicos-cta">
           <LinkWhatsApp className="btn-orcamento" mensagem="Olá, vim pelo site da Portus Tech e quero um orçamento.">
-            <IconeWhatsApp /> Falar com a gente no WhatsApp →
+            <IconeWhatsApp /> Falar no WhatsApp →
           </LinkWhatsApp>
         </div>
       </div>
