@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import logoNavio from '../../assets/logo-navio-verde.png';
 import LinkWhatsApp from './LinkWhatsApp.jsx';
 import IconeWhatsApp from './IconeWhatsApp.jsx';
 import { MSG_ORCAMENTO } from '../data/contato.js';
@@ -23,7 +24,9 @@ export default function Header() {
 
   return (
     <header className={rolou ? 'topbar rolou' : 'topbar'}>
-      <a className="logo" href="#topo">PORTUS <span>TECH</span></a>
+      <a className="logo" href="#topo"><img src={logoNavio} alt="" />
+        <div>PORTUS <span>TECH</span></div>
+      </a>
       <nav className="menu" aria-label="Seções">
         {SECOES.map(({ id, nome }) => <a key={id} href={`#${id}`}>{nome}</a>)}
       </nav>

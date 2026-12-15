@@ -1,4 +1,4 @@
-import logo from '../../assets/logo-navio.png';
+import logo from '../../assets/logo-navio-verde.png';
 import LinkWhatsApp from './LinkWhatsApp.jsx';
 import { MSG_ORCAMENTO } from '../data/contato.js';
 

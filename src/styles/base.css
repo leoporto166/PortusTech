@@ -17,7 +17,8 @@ html,body{height:100%;background:#021a12;color:#F3F8F5;font-family:'Inter',syste
 section[id]{scroll-margin-top:52px}
 
 /* Header no celular: só o menu, com todas as seções à mostra */
-.logo{white-space:nowrap}
+.logo{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.logo img{width:54px;height:auto}
 .menu{display:flex}
 .menu a{color:#BFE6D3;font-size:.9rem;font-weight:500;text-decoration:none;transition:color .2s}
 .menu a:hover{color:#3DB4E0}
