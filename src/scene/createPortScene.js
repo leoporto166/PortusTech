@@ -27,7 +27,10 @@ export function createPortScene({ canvas, hero }) {
   const DPR = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
   renderer.setPixelRatio(DPR);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; // as sombras são atualizadas quadro sim, quadro não
+  renderer.shadowMap.needsUpdate = true;
+  let quadro = 0;
 
   const scene = new THREE.Scene();
   const HORIZON = new THREE.Color('#2a7f80');
@@ -63,10 +66,23 @@ export function createPortScene({ canvas, hero }) {
 
   /* Loop: só anima quando a capa está visível e a aba está ativa */
   let T = 14, running = true, last = performance.now(), raf = 0;
+  /* Resolução adaptável: se o aparelho não mantém ~40 quadros por segundo, a cena é desenhada
+     com menos pixels, em passos, até no mínimo 1x. */
+  let ratio = DPR, amostras = 0, soma = 0;
+  function ajustarResolucao(ms) {
+    if (ratio <= 1 || reduce || ms > 250) return;
+    if (document.getElementById('carregando')?.dataset.aberto === 'nao') return;
+    soma += ms;
+    if (++amostras < 45) return;
+    if (soma / amostras > 25) { ratio = Math.max(1, ratio - 0.25); renderer.setPixelRatio(ratio); layout(); }
+    amostras = 0; soma = 0;
+  }
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.max(0, Math.min((now - last) / 1000, 0.1)); last = now;
+    const ms = now - last;
+    const dt = Math.max(0, Math.min(ms / 1000, 0.1)); last = now;
     if (!running) return;
+    ajustarResolucao(ms);
     if (!reduce) {
       T += dt;
       update(T);
@@ -75,10 +91,11 @@ export function createPortScene({ canvas, hero }) {
       placeCamera();
     }
     title.tick(dt, reduce);
+    if (++quadro % 2) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
   }
   update(T);
-  if (reduce) renderer.render(scene, camera);
+  if (reduce) { water.userData.forcar = true; renderer.render(scene, camera); }
   hero.classList.add('com-cena');
   raf = requestAnimationFrame(frame);
 
@@ -93,6 +110,7 @@ export function createPortScene({ canvas, hero }) {
   /* Resolve quando modelos, texturas e fonte chegaram e a cena completa já foi desenhada uma vez
      (o primeiro desenho compila os shaders e é o que mais trava). */
   const pronto = Promise.all([modelos, title.pronto]).then(() => new Promise((ok) => {
+    renderer.shadowMap.needsUpdate = true; water.userData.forcar = true;
     renderer.render(scene, camera);
     requestAnimationFrame(() => requestAnimationFrame(ok));
   }));

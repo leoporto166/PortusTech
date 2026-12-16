@@ -23,8 +23,8 @@ export function createWater(scene, { hero, DPR, key }) {
   var water;
   if (Water){
     water = new Water(new THREE.PlaneGeometry(1600, 1600), {
-      textureWidth: Math.max(256, Math.floor(hero.clientWidth*DPR*0.6)),
-      textureHeight: Math.max(256, Math.floor(hero.clientHeight*DPR*0.6)),
+      textureWidth: Math.max(256, Math.floor(hero.clientWidth*DPR*0.4)),
+      textureHeight: Math.max(256, Math.floor(hero.clientHeight*DPR*0.4)),
       waterNormals: normalMapTex(),
       sunDirection: key.position.clone().normalize(),
       sunColor: 0xdff5ea,
@@ -33,6 +33,13 @@ export function createWater(scene, { hero, DPR, key }) {
       fog: true
     });
     water.material.uniforms['size'].value = 6.0;
+    /* O reflexo redesenha a cena inteira; quadro sim, quadro não é o bastante. */
+    var refletir = water.onBeforeRender, quadro = 0;
+    water.onBeforeRender = function(){
+      if (quadro++ % 2 && !water.userData.forcar) return;
+      water.userData.forcar = false;
+      refletir.apply(this, arguments);
+    };
   } else {
     water = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshStandardMaterial({ color:0x0a3d47, roughness:0.3, metalness:0.25 }));
   }

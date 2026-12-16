@@ -4,7 +4,7 @@ import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { rnd } from './utils/math.js';
 import { skyPoint } from './utils/sky.js';
 import { QUAY_TOP, CH, DECK_L, XW, GROUND_Y } from './constants.js';
-import { ASSETS } from './assets.js';
+import { ASSETS, baixar } from './assets.js';
 
 export function loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots, trucks, ship, workStack }) {
   var { COLORS, CMATS, Inst } = kit;
@@ -14,7 +14,6 @@ export function loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots,
   /* Cada arquivo entra em "pendentes" e só sai depois de aplicado na cena (ou de falhar). */
   var pendentes = [];
   function seguir(tarefa){ pendentes.push(tarefa.catch(function(){})); }
-  function baixar(name){ return fetch(aurl(name)).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }); }
   function getBuf(name, cb){ seguir(baixar(name).then(cb)); }
   function getGLB(name, cb, download){ seguir((download || baixar(name)).then(function(buf){
     return new Promise(function(ok, falha){ new GLTFLoader().parse(buf, '', ok, falha); });

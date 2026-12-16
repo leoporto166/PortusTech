@@ -6,7 +6,7 @@ export function createLights(scene) {
   var key = new THREE.DirectionalLight(0xdff5ea, 1.0);
   key.position.set(26, 38, 46);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  var ms = window.innerWidth < 1100 ? 1024 : 2048; key.shadow.mapSize.set(ms, ms);
   var sc = key.shadow.camera; sc.left=-80; sc.right=80; sc.top=50; sc.bottom=-50; sc.near=1; sc.far=220;
   key.shadow.bias = -0.0004;
   scene.add(key);

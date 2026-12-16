@@ -60,6 +60,10 @@ export function createCity(scene, box) {
       if (f < 2) uv.setXY(i, u*d/TW, v*h/TH);
       else if (f >= 4) uv.setXY(i, u*w/TW, v*h/TH);
     }
+    /* Fachadas primeiro e teto/base depois: 2 chamadas de desenho por prédio em vez de 6 */
+    var ix = Array.from(g.index.array);
+    g.setIndex(ix.slice(0,12).concat(ix.slice(24,36), ix.slice(12,24)));
+    g.clearGroups(); g.addGroup(0, 24, 0); g.addGroup(24, 12, 2);
     return g;
   }
   var FACADES = [
