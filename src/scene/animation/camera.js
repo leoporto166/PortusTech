@@ -15,7 +15,9 @@ export function createCameraRig({ renderer, camera, hero, placeMoon }) {
     baseX = wide ? (CRANE_X - visW*0.17) : -13;
     camera.userData.dist = dist;
     camera.userData.camY = wide ? 21 : 30;
-    camera.userData.lookY = wide ? 8.5 : 9;
+    // Em celular e tablet os textos ficam em cima, então a cena desce e sobra mais céu.
+    var compacto = window.innerWidth < 1100;
+    camera.userData.lookY = wide ? (compacto ? 24 : 13) : (compacto ? 22 : 9);
     placeCamera();
   }
   function placeCamera(){

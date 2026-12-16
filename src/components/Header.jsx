@@ -24,8 +24,7 @@ export default function Header() {
 
   return (
     <header className={rolou ? 'topbar rolou' : 'topbar'}>
-      <a className="logo" href="#topo"><img src={logoNavio} alt="" />
-        <div>PORTUS <span>TECH</span></div>
+      <a className="logo" href="#topo" aria-label="Portus Tech, início"><img src={logoNavio} alt="" />
       </a>
       <nav className="menu" aria-label="Seções">
         {SECOES.map(({ id, nome }) => <a key={id} href={`#${id}`}>{nome}</a>)}

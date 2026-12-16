@@ -15,6 +15,7 @@ import { createShip } from './port/ship.js';
 import { createCameraRig } from './animation/camera.js';
 import { createSchedule } from './animation/schedule.js';
 import { loadModels } from './loadModels.js';
+import { createTitle } from './environment/title.js';
 
 /** Monta a cena 3D do porto no canvas. Devolve { setScrollProgress, dispose }. */
 export function createPortScene({ canvas, hero }) {
@@ -50,10 +51,12 @@ export function createPortScene({ canvas, hero }) {
   scene.add(camera);
 
   const { layout, placeCamera } = createCameraRig({ renderer, camera, hero, placeMoon });
-  layout();
+  const title = createTitle(camera);
+  const relayout = () => { layout(); title.layout(); };
+  relayout();
   let resizeObserver = null;
-  if (window.ResizeObserver) { resizeObserver = new ResizeObserver(layout); resizeObserver.observe(hero); }
-  else window.addEventListener('resize', layout);
+  if (window.ResizeObserver) { resizeObserver = new ResizeObserver(relayout); resizeObserver.observe(hero); }
+  else window.addEventListener('resize', relayout);
 
   const update = createSchedule({ COLORS: kit.COLORS, CMATS: kit.CMATS, main, trucks, ship, workStack, workMat });
   loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots, trucks, ship, workStack });
@@ -71,10 +74,12 @@ export function createPortScene({ canvas, hero }) {
       if (water.material && water.material.uniforms && water.material.uniforms.time) water.material.uniforms.time.value += dt * 0.35;
       placeCamera();
     }
+    title.tick(dt, reduce);
     renderer.render(scene, camera);
   }
   update(T);
   if (reduce) renderer.render(scene, camera);
+  hero.classList.add('com-cena');
   raf = requestAnimationFrame(frame);
 
   let intersection = null;
@@ -89,11 +94,13 @@ export function createPortScene({ canvas, hero }) {
     /** 0 = topo da página; 1 = capa já rolada (câmera recuada). */
     setScrollProgress(progress) {
       camera.userData.recuo = progress * 55;
+      title.setRecuo(progress);
       placeCamera();
     },
     dispose() {
       cancelAnimationFrame(raf);
-      if (resizeObserver) resizeObserver.disconnect(); else window.removeEventListener('resize', layout);
+      if (resizeObserver) resizeObserver.disconnect(); else window.removeEventListener('resize', relayout);
+      title.dispose();
       if (intersection) intersection.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       renderer.dispose();

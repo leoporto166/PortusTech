@@ -9,6 +9,7 @@ import './styles/projetos.css';
 import './styles/depoimentos.css';
 import './styles/contato.css';
 import './styles/botoes.css';
+import './styles/premium.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -19,6 +19,7 @@ export default function CenaPorto({ children }) {
     const aoPerderContexto = (evento) => {
       evento.preventDefault();
       canvas.style.visibility = 'hidden';
+      heroRef.current.classList.remove('com-cena');
       if (observador || tentativas.current >= 5) return;
       observador = new IntersectionObserver(([capa]) => {
         if (!capa.isIntersecting || document.hidden) return;
