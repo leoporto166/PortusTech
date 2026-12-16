@@ -13,6 +13,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+<!-- Tela de carregamento: some sozinha em cerca de meio segundo -->
+<div id="carregando" aria-hidden="true">
+  <img src="/assets/logo-navio-verde.png" alt="">
+  <span><i></i></span>
+</div>
+<style>
+#carregando{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#021a12;animation:carregando-sai .2s ease .45s forwards}
+#carregando img{width:132px;height:auto;animation:carregando-navio .65s ease-in-out}
+#carregando span{width:120px;height:3px;border-radius:99px;overflow:hidden;background:rgba(243,248,245,.12)}
+#carregando i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#006B3F,#3DB4E0);transform-origin:left;animation:carregando-barra .45s ease-out both}
+@keyframes carregando-barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes carregando-navio{50%{transform:translateY(-5px)}}
+@keyframes carregando-sai{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#carregando img,#carregando i{animation:none}}
+</style>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>
