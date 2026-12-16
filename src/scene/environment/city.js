@@ -114,7 +114,7 @@ export function createCity(scene, box) {
   treeXs.forEach(function(x, i){ var s = 0.8 + CR()*0.6; tm.makeScale(s, s*(0.9+CR()*0.5), s); tm.setPosition(x, GROUND_Y + 2.0*s, -286 - CR()*3); trees.setMatrixAt(i, tm); });
   trees.instanceMatrix.needsUpdate = true; trees.frustumCulled = false; scene.add(trees);
 
-  var citySlots = [];
+  var citySlots = [], predios = [];
   /* Cidade: três fileiras de prédios atrás da margem */
   [
     { z:-318, hmin:8, hmax:24, wmin:14, wmax:28, gap:2 },
@@ -129,10 +129,70 @@ export function createCity(scene, box) {
       if (x > 15 && x < 120) hh = Math.min(hh, 20 + ri*3);
       var bz = row.z - CR()*10, bv = Math.floor(CR()*5), n0 = scene.children.length;
       addBuilding(x + w/2, bz, w, d, hh, bv);
+      var pecas = scene.children.slice(n0);
+      predios.push({ x:x + w/2, z:bz, w:w, d:d, pecas:pecas.map(function(m){ return { m:m, y:m.position.y }; }) });
       if (ri === 0) citySlots.push({ x:x + w/2, z:bz, w:w, h:hh, meshes:scene.children.slice(n0) });
       x += w + row.gap + CR()*4;
     }
   });
 
-  return { trees, treeXs, citySlots };
+  /* Celular e tablet: três torres que só encostam no pé das letras do título gigante.
+     A altura é calculada pela tela, para o nome continuar inteiro à vista. */
+  var torres = new THREE.Group(); scene.add(torres);
+  /* [posição na tela de -1 a 1, largura na tela, quanto da letra cobre] */
+  var TORRES = [[-0.69, 0.15, 0.20], [-0.03, 0.14, 0.26], [0.69, 0.15, 0.20]];
+  /* Computador: o prédio que cair na frente do P é encurtado até cobrir só o pé da letra */
+  function liberarP(cam, letras){
+    var limite = letras.base + (letras.topo - letras.base)*0.28, v = new THREE.Vector3();
+    predios.forEach(function(p){
+      p.pecas.forEach(function(q){ q.m.scale.y = 1; q.m.position.y = q.y; });
+      if (window.innerWidth < 1100) return;
+      var alto = 0;
+      p.pecas.forEach(function(q){
+        var g = q.m.geometry;
+        if (g.type === 'CylinderGeometry') return; // antena é fina, não tapa letra
+        if (!g.boundingBox) g.computeBoundingBox();
+        alto = Math.max(alto, q.y + g.boundingBox.max.y - GROUND_Y);
+      });
+      var zf = p.z + p.d/2;
+      var e = v.set(p.x - p.w/2, GROUND_Y + alto, zf).project(cam).x, dir = v.set(p.x + p.w/2, GROUND_Y + alto, zf).project(cam).x;
+      if (dir < -0.97 || e > -0.73) return;
+      var topo = v.set(p.x, GROUND_Y + alto, zf).project(cam).y;
+      if (topo <= limite) return;
+      var lo = 0.1, hi = 1;
+      for (var i=0;i<16;i++){
+        var k = (lo + hi)/2;
+        if (v.set(p.x, GROUND_Y + alto*k, zf).project(cam).y > limite) hi = k; else lo = k;
+      }
+      p.pecas.forEach(function(q){ q.m.scale.y = lo; q.m.position.y = GROUND_Y + (q.y - GROUND_Y)*lo; });
+    });
+  }
+  function layoutTorres(camera, letras){
+    torres.children.slice().forEach(function(m){ torres.remove(m); m.geometry.dispose(); });
+    if (!letras) return;
+    var cam = camera.clone(), u = camera.userData, Z = -395;
+    cam.clear(); // sem o título, que é filho da câmera
+    cam.position.set(camera.position.x, u.camY, u.dist - 4);
+    cam.lookAt(camera.position.x, u.lookY, -4);
+    cam.updateMatrixWorld(true);
+    liberarP(cam, letras);
+    if (window.innerWidth >= 1100) return;
+    function ponto(nx, ny){
+      var d = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position);
+      return d.multiplyScalar((Z - cam.position.z)/d.z).add(cam.position);
+    }
+    TORRES.forEach(function(t, i){
+      var ny = letras.base + (letras.topo - letras.base)*t[2];
+      var p = ponto(t[0], ny), w = ponto(t[0] + t[1], ny).x - p.x, d = w*0.8;
+      var mat = FACADES[[0, 4, 1][i]], mats = [mat,mat,roofB,roofB,mat,mat];
+      var h = p.y - GROUND_Y, hc = Math.min(9, h*0.1);
+      var corpo = new THREE.Mesh(facadeGeo(w, h - hc, d), mats);
+      corpo.position.set(p.x, GROUND_Y + (h - hc)/2, Z);
+      var coroa = new THREE.Mesh(facadeGeo(w*0.62, hc, d*0.62), mats);
+      coroa.position.set(p.x, GROUND_Y + h - hc/2, Z);
+      torres.add(corpo, coroa);
+    });
+  }
+
+  return { trees, treeXs, citySlots, layoutTorres };
 }

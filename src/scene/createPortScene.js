@@ -44,14 +44,14 @@ export function createPortScene({ canvas, hero }) {
   const { main, matDark } = createCranes(scene, box, kit);
   const trucks = createTrucks(scene, box, kit);
   createYard(scene, box, kit, R);
-  const { trees, treeXs, citySlots } = createCity(scene, box);
+  const { trees, treeXs, citySlots, layoutTorres } = createCity(scene, box);
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 1300);
   const { moon, clouds, placeMoon, driftClouds } = createCelestial(scene, camera);
   const { ship, workStack, workMat } = createShip(scene, box, kit, matDark);
   scene.add(camera);
 
   const { layout, placeCamera } = createCameraRig({ renderer, camera, hero, placeMoon });
-  const title = createTitle(camera);
+  const title = createTitle(camera, (letras) => layoutTorres(camera, letras));
   const relayout = () => { layout(); title.layout(); };
   relayout();
   let resizeObserver = null;

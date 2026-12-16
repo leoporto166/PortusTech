@@ -4,7 +4,7 @@ import * as THREE from 'three';
    então os prédios e o guindaste passam na frente dele. */
 const D = 560;
 
-export function createTitle(camera) {
+export function createTitle(camera, aoDesenhar) {
   const material = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, fog: false, depthWrite: false, toneMapped: false });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material);
   mesh.renderOrder = -4;
@@ -39,6 +39,13 @@ export function createTitle(camera) {
     mesh.position.set(0, baseY - desce * halfH, -D);
   }
 
+  /* Onde as letras começam e terminam na tela (de -1 embaixo a 1 em cima), já no lugar final */
+  function letras() {
+    if (!linhas) return null;
+    const alt = mesh.scale.y / halfH, borda = baseY / halfH + alt / 2;
+    return { topo: borda - 0.144 * alt, base: borda - 0.75 * alt };
+  }
+
   let pronto = false;
   function layout() {
     const aspect = camera.aspect, wide = aspect > 1.1;
@@ -51,6 +58,7 @@ export function createTitle(camera) {
     mesh.scale.set(w, h, 1);
     baseY = (wide ? 0.80 : 0.79) * halfH - h / 2;
     posicionar();
+    aoDesenhar?.(letras());
   }
 
   const fontes = document.fonts?.load ? document.fonts.load("600 100px 'Cormorant Garamond'").catch(() => {}) : Promise.resolve();
