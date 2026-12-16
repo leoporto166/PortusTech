@@ -41,8 +41,10 @@ export default function CenaPorto({ children }) {
         if (desmontado) return;
         cena = createPortScene({ canvas, hero: heroRef.current });
         aoRolar();
+        return cena?.pronto;
       })
-      .catch((erro) => console.error('Não foi possível carregar a cena 3D:', erro));
+      .catch((erro) => console.error('Não foi possível carregar a cena 3D:', erro))
+      .finally(() => { if (!desmontado) window.__portusPronto?.(); });
 
     window.addEventListener('scroll', aoRolar, { passive: true });
     aoRolar();

@@ -11,9 +11,20 @@ export function loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots,
 
   /* ===== Modelos e imagens reais (arquivos na pasta assets/) ===== */
   function aurl(n){ return ASSETS[n]; }
-  function getBuf(name, cb){ fetch(aurl(name)).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }).then(cb).catch(function(){}); }
-  function getGLB(name, cb){ getBuf(name, function(buf){ new GLTFLoader().parse(buf, '', cb, function(){}); }); }
-  function loadTex(name, cb){ new THREE.TextureLoader().load(aurl(name), function(t){ t.anisotropy = 4; cb(t); }); }
+  /* Cada arquivo entra em "pendentes" e só sai depois de aplicado na cena (ou de falhar). */
+  var pendentes = [];
+  function seguir(tarefa){ pendentes.push(tarefa.catch(function(){})); }
+  function baixar(name){ return fetch(aurl(name)).then(function(r){ if (!r.ok) throw 0; return r.arrayBuffer(); }); }
+  function getBuf(name, cb){ seguir(baixar(name).then(cb)); }
+  function getGLB(name, cb, download){ seguir((download || baixar(name)).then(function(buf){
+    return new Promise(function(ok, falha){ new GLTFLoader().parse(buf, '', ok, falha); });
+  }).then(cb)); }
+  function loadTex(name, cb){ seguir(new THREE.TextureLoader().loadAsync(aurl(name)).then(function(t){ t.anisotropy = 4; cb(t); })); }
+  /* Espera também o que é pedido no meio do caminho (o navio vem depois do contêiner). */
+  function esperarTudo(){
+    var n = pendentes.length;
+    return Promise.all(pendentes).then(function(){ if (pendentes.length > n) return esperarTudo(); });
+  }
 
   /* Lua: foto real */
   loadTex('moon.jpg', function(t){ moon.material.map = t; moon.material.color.setRGB(1.3,1.24,1.05); moon.material.needsUpdate = true; moon.rotation.y = 2.2; });
@@ -121,6 +132,8 @@ export function loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots,
     ship.add(m);
     buildCargo().flush(ship);
   }
+  /* O navio é o arquivo maior: baixa junto com o resto e só é montado depois do contêiner. */
+  var navio = baixar('ship.glb'); navio.catch(function(){});
   getGLB('container.glb', function(gl){
     var geo = null, tex = null;
     bakeMeshes(gl.scene, function(g, mat){ if (!geo){ geo = g; tex = mat.map; } });
@@ -132,7 +145,7 @@ export function loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots,
       mt.map = tex; var col = new THREE.Color(COLORS[i]); mt.color.setRGB(Math.min(2.4, col.r*3.2+0.2), Math.min(2.4, col.g*3.2+0.2), Math.min(2.4, col.b*3.2+0.2)); mt.roughness = 0.7; mt.needsUpdate = true;
     });
     scene.traverse(function(o){ if (o.geometry === old) o.geometry = geo; });
-    getGLB('ship.glb', useShipModel);
+    getGLB('ship.glb', useShipModel, navio);
   });
 
   /* Prédio 3D real nas margens (fileira da frente) */
@@ -158,4 +171,6 @@ export function loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots,
       im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; scene.add(im);
     });
   });
+
+  return esperarTudo();
 }

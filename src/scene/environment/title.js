@@ -61,6 +61,7 @@ export function createTitle(camera) {
     /** Avança a entrada (o título sobe de trás da cidade). */
     tick(dt, imediato) {
       if (!mesh.visible || entrada >= 1) return;
+      if (document.getElementById('carregando')?.dataset.aberto === 'nao') return; // espera a tela de carregamento sair
       t0 = t0 || performance.now();
       entrada = imediato ? 1 : Math.min(1, (performance.now() - t0) / 1800);
       material.opacity = 0.93 * Math.min(1, entrada * 1.6);

@@ -59,7 +59,7 @@ export function createPortScene({ canvas, hero }) {
   else window.addEventListener('resize', relayout);
 
   const update = createSchedule({ COLORS: kit.COLORS, CMATS: kit.CMATS, main, trucks, ship, workStack, workMat });
-  loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots, trucks, ship, workStack });
+  const modelos = loadModels({ scene, kit, moon, clouds, trees, treeXs, citySlots, trucks, ship, workStack });
 
   /* Loop: só anima quando a capa está visível e a aba está ativa */
   let T = 14, running = true, last = performance.now(), raf = 0;
@@ -90,7 +90,15 @@ export function createPortScene({ canvas, hero }) {
   const onVisibility = () => { running = !document.hidden; };
   document.addEventListener('visibilitychange', onVisibility);
 
+  /* Resolve quando modelos, texturas e fonte chegaram e a cena completa já foi desenhada uma vez
+     (o primeiro desenho compila os shaders e é o que mais trava). */
+  const pronto = Promise.all([modelos, title.pronto]).then(() => new Promise((ok) => {
+    renderer.render(scene, camera);
+    requestAnimationFrame(() => requestAnimationFrame(ok));
+  }));
+
   return {
+    pronto,
     /** 0 = topo da página; 1 = capa já rolada (câmera recuada). */
     setScrollProgress(progress) {
       camera.userData.recuo = progress * 55;
