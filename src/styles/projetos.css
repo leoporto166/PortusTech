@@ -132,6 +132,11 @@
 .proj-palco:not(.sozinho) .proj-card-info,
 .proj-palco:not(.sozinho) .proj-card-desc { flex: none; }
 
+/* No computador o card é mais alto, para o print aparecer quase inteiro */
+@media (min-width: 900px) {
+  .proj-palco:not(.sozinho) { height: 520px; }
+}
+
 /* Link que cobre o card inteiro */
 .proj-card-link {
   position: absolute;

@@ -5,8 +5,8 @@ import { PROJETOS } from '../../data/projetos.js';
 // Tamanho do card por faixa de largura de tela — o card da frente fica bem
 // grande em telas maiores (PC/tablet), ocupando boa parte do palco.
 const FAIXAS = [
-  { min: 1200, w: 580, h: 320 },
-  { min: 900,  w: 520, h: 320 },
+  { min: 1200, w: 580, h: 490 },
+  { min: 900,  w: 520, h: 460 },
   { min: 700,  w: 460, h: 320 },
   { min: 480,  w: 400, h: 310 },
   { min: 0,    w: 360, h: 300 },
