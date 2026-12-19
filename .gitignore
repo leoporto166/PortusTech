@@ -1,2 +1,13 @@
 node_modules
 dist
+
+# Arquivos privados: nunca versionar aqui (repositorio publico, so o site)
+*.md
+!README.md
+*.xlsx
+*.xls
+*.csv
+*.txt
+.env*
+prospeccao*/
+backup*/
