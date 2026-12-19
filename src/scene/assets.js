@@ -38,6 +38,15 @@ export function baixar(nome) {
   }
   return downloads[nome];
 }
+/* Sem placa de vídeo a cena 3D não abre, então não vale baixar os modelos. */
+function temPlacaDeVideo() {
+  const opcoes = { failIfMajorPerformanceCaveat: true };
+  const tela = document.createElement('canvas');
+  const gl = tela.getContext('webgl2', opcoes) || tela.getContext('webgl', opcoes);
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return Boolean(gl);
+}
 export function adiantarDownloads() {
+  if (!temPlacaDeVideo()) return;
   ['ship.glb', 'predio.glb', 'truck.glb', 'container.glb', 'tree.obj'].forEach(baixar);
 }

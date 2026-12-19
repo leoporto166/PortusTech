@@ -6,12 +6,12 @@
 .topbar{padding-left:calc(clamp(20px,4vw,56px) + var(--margem));padding-right:calc(clamp(20px,4vw,56px) + var(--margem));padding-top:calc(18px + var(--margem))}
 .veu{background:linear-gradient(0deg,rgba(4,36,26,.88) 0%,rgba(4,36,26,.4) 32%,rgba(4,36,26,0) 52%)}
 .hero{top:auto;bottom:clamp(28px,6vh,64px);transform:none;max-width:min(600px,90vw)}
-#topo.com-cena .hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#topo:not(.com-cena) .hero h1{font-size:clamp(56px,9vw,128px);margin-bottom:18px}
+#topo.com-cena .hero .hero-marca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#topo:not(.com-cena) .hero .hero-marca{font-size:clamp(56px,9vw,128px);margin-bottom:18px}
 .hero .hero-frase{font-family:var(--serifa);font-weight:500;font-size:clamp(2.1rem,4.2vw,3.9rem);line-height:1.02;max-width:12ch;margin-bottom:14px;color:#F3F8F5}
 .hero-frase em{color:#3DB4E0}
-.hero .hero-sub{font-size:clamp(.92rem,1.2vw,1.05rem);color:#BFE6D3;margin-bottom:24px}
-.hero>*:not(h1){animation:subir 1s var(--suave) both}
+.hero .hero-sub{font-family:inherit;font-weight:400;line-height:1.55;max-width:430px;font-size:clamp(.92rem,1.2vw,1.05rem);color:#BFE6D3;margin-bottom:24px}
+.hero>*:not(.hero-marca){animation:subir 1s var(--suave) both}
 .hero .hero-sub{animation-delay:.12s}
 .hero .acoes{animation-delay:.24s}
 @keyframes subir{from{opacity:0;transform:translateY(24px)}}
@@ -61,7 +61,7 @@
 .preco-card{border-radius:var(--raio);padding:40px 32px;background:linear-gradient(160deg,rgba(243,248,245,.07),rgba(243,248,245,.025));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,transform .5s var(--suave),box-shadow .5s}
 .preco-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .preco-card.destaque{background:linear-gradient(160deg,rgba(0,107,63,.32),rgba(0,107,63,.08))}
-.preco-card h4{font-family:var(--serifa);font-size:1.7rem;font-weight:600}
+.preco-card h3{font-family:var(--serifa);font-size:1.7rem;font-weight:600}
 .preco-card .preco{font-family:var(--serifa);font-weight:600;font-size:3rem}
 .preco-card .preco small{font-family:'Inter',system-ui,sans-serif}
 .btn-preco{border-radius:999px}

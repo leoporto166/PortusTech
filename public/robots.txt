@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portusstech.com.br/sitemap.xml

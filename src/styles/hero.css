@@ -7,8 +7,8 @@
 .topbar .btn{padding:11px 26px;font-size:14px}
 
 .hero{position:absolute;z-index:2;left:clamp(20px,4vw,56px);top:50%;transform:translateY(-46%);max-width:min(560px,90vw)}
-.hero h1{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:.9;font-size:clamp(64px,11vw,150px);letter-spacing:.01em;color:#F3F8F5;text-transform:uppercase}
-.hero h1 span{display:block;color:#0A7EA4}
+.hero .hero-marca{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:.9;font-size:clamp(64px,11vw,150px);letter-spacing:.01em;color:#F3F8F5;text-transform:uppercase}
+.hero .hero-marca span{display:block;color:#0A7EA4}
 .slogan{display:flex;align-items:center;gap:18px;margin:26px 0 18px;font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#BFE6D3}
 .slogan::before{content:"";width:56px;height:1px;background:#F3F8F5;flex:none}
 .hero p{font-size:clamp(15px,1.6vw,18px);line-height:1.55;color:#F3F8F5;max-width:430px;margin-bottom:30px}
@@ -16,7 +16,7 @@
 
 @media (max-width:700px){
   .hero{top:104px;transform:none;right:clamp(20px,4vw,56px)}
-  .hero h1{font-size:clamp(56px,20vw,92px)}
+  .hero .hero-marca{font-size:clamp(56px,20vw,92px)}
   .slogan{letter-spacing:.2em;font-size:11px;margin:16px 0 12px}
   .veu{background:linear-gradient(180deg,rgba(4,36,26,.9) 0%,rgba(4,36,26,.65) 40%,rgba(4,36,26,0) 70%)}
 }

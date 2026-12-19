@@ -9,7 +9,7 @@ export default function CardServico({ servico, ativo, onAlternar, onFechar }) {
 
   return (
     <div className={ativo ? 'card-srv ativo' : 'card-srv'} style={{ background: servico.cor }} onClick={onAlternar}>
-      <img className="card-foto" src={servico.foto} alt="" loading="lazy" />
+      <img className="card-foto" src={servico.foto} alt={servico.alt} loading="lazy" />
       <div className="card-sombra" />
       <div className="card-conteudo">
         <span className="card-traco" />

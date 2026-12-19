@@ -5,7 +5,7 @@ export default function PrecoCard({ plano }) {
     <div className="preco-card destaque">
       {plano.popular && <p className="badge">✦ Mais popular</p>}
       <p className="icone">{plano.icone}</p>
-      <h4>{plano.nome}</h4>
+      <h3>{plano.nome}</h3>
       <p className="desc">{plano.descricao}</p>
       {plano.de && <p className="preco-riscado">{plano.de}</p>}
       <div className="preco">{plano.preco}<small>{plano.sufixo}</small></div>

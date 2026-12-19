@@ -21,7 +21,7 @@ import { createTitle } from './environment/title.js';
 export function createPortScene({ canvas, hero }) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, failIfMajorPerformanceCaveat: true }); }
   catch (e) { return null; }
   /* No celular, menos resolução: gasta menos memória de vídeo e o navegador derruba menos a cena */
   const DPR = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);

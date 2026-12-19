@@ -11,3 +11,5 @@ dist
 .env*
 prospeccao*/
 backup*/
+.ssr/
+!public/robots.txt

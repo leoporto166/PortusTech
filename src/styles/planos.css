@@ -12,7 +12,7 @@
 .preco-card.destaque:hover{border-color:#006B3F}
 .preco-card .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#04241A;background:#BFE6D3;padding:4px 14px;border-radius:999px;white-space:nowrap}
 .preco-card .icone{font-size:1.4rem;margin-bottom:16px;opacity:.8}
-.preco-card h4{font-size:1.1rem;font-weight:700;color:#F3F8F5;margin-bottom:6px}
+.preco-card h3{font-size:1.1rem;font-weight:700;color:#F3F8F5;margin-bottom:6px}
 .preco-card .desc{color:rgba(191,230,211,.75);font-size:.87rem;line-height:1.6;margin-bottom:12px}
 .preco-card .preco-riscado{font-size:.85rem;color:rgba(191,230,211,.5);text-decoration:line-through;margin-bottom:2px}
 .preco-card .preco{font-size:2.1rem;font-weight:700;color:#F3F8F5;line-height:1;margin-bottom:24px}
@@ -58,7 +58,7 @@
 .preco-grid.unico{grid-template-columns:minmax(0,520px);justify-content:center}
 .preco-card.sob{text-align:center;max-width:520px;margin:0 auto}
 .preco-card.sob .icone{font-size:2rem}
-.preco-card.sob h4{font-size:1.5rem;margin-bottom:16px}
+.preco-card.sob h3{font-size:1.5rem;margin-bottom:16px}
 .sob-frase{color:rgba(191,230,211,.85);font-size:1rem;line-height:1.75;margin-bottom:8px}
 .sob-texto{color:rgba(191,230,211,.7);font-size:.95rem;line-height:1.7;margin-bottom:28px}
 .preco-card.sob .btn-preco,.preco-card.sob .btn-preco:hover{background:#006B3F;border-color:#1d9a67;max-width:320px;margin:0 auto}

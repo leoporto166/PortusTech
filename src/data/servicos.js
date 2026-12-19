@@ -4,6 +4,7 @@ import fotoCardapio from '../../assets/fotos/cardapio.jpg';
 export const SERVICOS = [
   {
     titulo: 'Sites',
+    alt: 'Criação de sites para empresas',
     cor: '#07302a',
     foto: fotoSites,
     resumo: 'Do projeto à publicação. Aparece no Google, funciona no celular, passa credibilidade.',
@@ -13,6 +14,7 @@ export const SERVICOS = [
   },
   {
     titulo: 'Cardápio digital',
+    alt: 'Cardápio digital com QR Code',
     cor: '#083428',
     foto: fotoCardapio,
     resumo: 'QR Code na mesa. Atualiza preços e pratos quando quiser.',
@@ -22,6 +24,7 @@ export const SERVICOS = [
   },
   {
     titulo: 'Sistemas sob medida',
+    alt: 'Sistema sob medida para empresas',
     cor: '#062e24',
     foto: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=70&auto=format',
     resumo: 'Sistema, site, software e o que mais precisar, feitos exclusivamente para o seu negócio.',

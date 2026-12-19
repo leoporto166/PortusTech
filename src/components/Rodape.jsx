@@ -9,7 +9,12 @@ const EXPLORAR = [
   ['#depoimentos', 'Clientes'],
 ];
 
-const SERVICOS = ['Sites', 'Cardápio digital', 'Sistemas sob medida'];
+const SERVICOS = [
+  ['/criacao-de-sites/', 'Criação de sites'],
+  ['/cardapio-digital/', 'Cardápio digital'],
+  ['/sistemas-sob-medida/', 'Sistemas sob medida'],
+  ['/criacao-de-sites-goiania/', 'Sites em Goiânia'],
+];
 
 export default function Rodape() {
   return (
@@ -32,7 +37,7 @@ export default function Rodape() {
 
           <nav aria-label="Serviços">
             <h3>Serviços</h3>
-            <ul>{SERVICOS.map((nome) => <li key={nome}><a href="#servicos">{nome}</a></li>)}</ul>
+            <ul>{SERVICOS.map(([href, nome]) => <li key={href}><a href={href}>{nome}</a></li>)}</ul>
           </nav>
 
           <div>

@@ -8,10 +8,10 @@ export default function Hero() {
     <CenaPorto>
       <div className="veu" />
       <main className="hero">
-        {/* Com a cena 3D no ar, o título é desenhado no céu e este fica só para leitores de tela e Google */}
-        <h1>Portus <span>Tech</span></h1>
+        {/* Com a cena 3D no ar, a marca é desenhada no céu e este texto fica só para leitores de tela */}
+        <p className="hero-marca">Portus <span>Tech</span></p>
         <p className="hero-frase">Seu negócio no <em>porto certo</em></p>
-        <p className="hero-sub">Sites, cardápios digitais e sistemas sob medida.</p>
+        <h1 className="hero-sub">Criação de sites, cardápios digitais e sistemas sob medida.</h1>
         <div className="acoes">
           <LinkWhatsApp className="btn-wa" mensagem={MSG_ORCAMENTO}>
             <IconeWhatsApp /> Falar no WhatsApp
