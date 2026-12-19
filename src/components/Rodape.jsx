@@ -5,7 +5,7 @@ import { MSG_ORCAMENTO } from '../data/contato.js';
 const EXPLORAR = [
   ['#topo', 'Início'],
   ['#planos', 'Planos'],
-  // ['#projetos', 'Projetos'],
+  ['#projetos', 'Projetos'],
   ['#depoimentos', 'Clientes'],
 ];
 

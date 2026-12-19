@@ -69,6 +69,12 @@ function PlaceholderImg({ cor, titulo }) {
   );
 }
 
+/** Print do site ou, se ainda não houver, o ícone genérico */
+function Capa({ projeto }) {
+  if (!projeto.imagem) return <PlaceholderImg cor={projeto.cor} titulo={projeto.titulo} />;
+  return <img className="proj-foto" src={projeto.imagem} alt={`Página inicial do site ${projeto.titulo}`} draggable="false" />;
+}
+
 /** Modal que abre ao clicar num card */
 function Modal({ projeto, onFechar }) {
   return (
@@ -88,7 +94,7 @@ function Modal({ projeto, onFechar }) {
         onClick={e => e.stopPropagation()}
       >
         <button className="proj-modal-fechar" onClick={onFechar} aria-label="Fechar">✕</button>
-        <PlaceholderImg cor={projeto.cor} titulo={projeto.titulo} />
+        <Capa projeto={projeto} />
         <div className="proj-modal-corpo">
           <TagBadge texto={projeto.tag} />
           <h3 className="proj-modal-titulo">{projeto.titulo}</h3>
@@ -124,13 +130,26 @@ function Card({ projeto, offset, total, onClick, cardW, cardH, step }) {
       onClick={onClick}
       whileHover={{ scale: scale * 1.03 }}
     >
-      <PlaceholderImg cor={projeto.cor} titulo={projeto.titulo} />
+      <Capa projeto={projeto} />
       <div className="proj-card-info">
         <TagBadge texto={projeto.tag} />
         <h3 className="proj-card-titulo">{projeto.titulo}</h3>
         <p  className="proj-card-desc">{projeto.descricao}</p>
-        {offset === 0 && <span className="proj-card-hint">Clique para ver detalhes</span>}
+        {offset === 0 && (
+          <span className="proj-card-hint">{projeto.url ? 'Visitar o site ↗' : 'Clique para ver detalhes'}</span>
+        )}
       </div>
+      {/* Projeto publicado: o card da frente inteiro é um link para o site, em outra aba */}
+      {offset === 0 && projeto.url && (
+        <a
+          className="proj-card-link"
+          href={projeto.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visitar o site ${projeto.titulo} (abre em outra aba)`}
+          onClick={e => e.stopPropagation()}
+        />
+      )}
     </motion.div>
   );
 }
@@ -143,8 +162,10 @@ export default function Projetos() {
 
   const ir = dir => setAtivo(a => (a + dir + total) % total);
 
-  // calcula quais cards renderizar (centro ± 2)
-  const visiveis = [-2, -1, 0, 1, 2].map(off => ({
+  const sozinho = total === 1;
+
+  // calcula quais cards renderizar (centro ± 2), sem repetir projeto quando há menos de 5
+  const visiveis = [-2, -1, 0, 1, 2].filter(off => off > -total / 2 && off <= total / 2).map(off => ({
     offset: off,
     idx:    ((ativo + off) % total + total) % total,
   }));
@@ -161,7 +182,7 @@ export default function Projetos() {
       </div>
 
       {/* Palco do carrossel */}
-      <div className="proj-palco">
+      <div className={sozinho ? 'proj-palco sozinho' : 'proj-palco'}>
         <div className="proj-trilho" style={{ perspective: 900 }}>
           {visiveis.map(({ offset, idx }) => (
             <Card
@@ -169,8 +190,8 @@ export default function Projetos() {
               projeto={PROJETOS[idx]}
               offset={offset}
               total={total}
-              cardW={cardW}
-              cardH={cardH}
+              cardW={sozinho ? undefined : cardW}
+              cardH={sozinho ? undefined : cardH}
               step={step}
               onClick={() => {
                 if (offset === 0) setModal(PROJETOS[idx]);
@@ -182,7 +203,7 @@ export default function Projetos() {
       </div>
 
       {/* Controles */}
-      <div className="proj-controles">
+      {!sozinho && <div className="proj-controles">
         <button className="proj-seta" onClick={() => ir(-1)} aria-label="Anterior">
           <Seta dir="esq" />
         </button>
@@ -201,7 +222,7 @@ export default function Projetos() {
         <button className="proj-seta" onClick={() => ir(1)} aria-label="Próximo">
           <Seta dir="dir" />
         </button>
-      </div>
+      </div>}
 
       {/* Modal */}
       <AnimatePresence>
