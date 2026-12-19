@@ -127,6 +127,11 @@
   flex: none;
 }
 
+/* No carrossel o texto aparece inteiro e o print ocupa o espaço que sobra */
+.proj-palco:not(.sozinho) .proj-foto { flex: 1 1 0; height: auto; min-height: 0; }
+.proj-palco:not(.sozinho) .proj-card-info,
+.proj-palco:not(.sozinho) .proj-card-desc { flex: none; }
+
 /* Link que cobre o card inteiro */
 .proj-card-link {
   position: absolute;
