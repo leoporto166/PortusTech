@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import logo from '../../assets/logo-navio.png';
+import logo from '../../assets/logo-navio-verde.png';
 import LinkWhatsApp from '../components/LinkWhatsApp.jsx';
 import './legal.css';
 
