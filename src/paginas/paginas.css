@@ -1,4 +1,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
+/* barra de rolagem lateral escondida; a página continua rolando */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 body{background:#021a12;color:#BFE6D3;font-family:'Inter',system-ui,sans-serif;line-height:1.65}
 .pagina{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
 .pagina a{color:#3DB4E0}

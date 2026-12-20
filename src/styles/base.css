@@ -1,5 +1,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* barra de rolagem lateral escondida; a página continua rolando normalmente */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
 html,body{height:100%;background:#021a12;color:#F3F8F5;font-family:'Inter',system-ui,sans-serif}
 #topo{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#04241A 0%,#0b4143 62%,#2a7f80 100%)}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
