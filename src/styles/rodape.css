@@ -1,0 +1,45 @@
+/* ═══ Rodapé: o nome da empresa flutuando no mar (página inicial e páginas de serviço) ═══ */
+.rodape{position:relative;z-index:2;overflow:hidden;background:radial-gradient(ellipse 60% 42% at 50% 74%,rgba(61,180,224,.2),transparent 70%),linear-gradient(180deg,#021a12 0%,#04241A 35%,#0b4143 78%,#04241A 100%);color:#BFE6D3;padding-top:clamp(64px,8vw,120px);font-size:.92rem}
+.rodape .container{max-width:none;margin:0;padding:0 clamp(20px,5vw,72px)}
+.rodape-topo{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:40px}
+.rodape-frase{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.1rem,3.4vw,3.2rem);line-height:1.02;color:#F3F8F5;max-width:15ch}
+.rodape-frase em{color:#3DB4E0}
+.rodape-resumo{margin:16px 0 20px;max-width:30ch;line-height:1.65;color:rgba(191,230,211,.8)}
+.rodape-selo{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(243,248,245,.18);font-size:.8rem;font-weight:600}
+.rodape h3{font-family:inherit;font-size:.95rem;font-weight:600;color:#F3F8F5;margin-bottom:14px}
+.rodape ul{list-style:none;padding:0;margin:0}
+.rodape li a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;background:linear-gradient(#3DB4E0,#3DB4E0) 0 calc(100% - 4px)/0 1px no-repeat;transition:color .25s,background-size .4s cubic-bezier(.22,1,.36,1)}
+.rodape a{color:rgba(191,230,211,.8);text-decoration:none;transition:color .2s}
+.rodape li a:hover,.rodape li a:focus-visible{color:#F3F8F5;background-size:100% 1px}
+
+.mar{--letra:14.6vw;position:relative;margin-top:clamp(24px,4vw,56px);overflow:hidden}
+.mar-nome{display:flex;justify-content:center;gap:.2em;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:var(--letra);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:#F3F8F5;padding-bottom:.13em}
+.mar-nome span{transform:translateY(75%);opacity:0;transition:transform 1.5s cubic-bezier(.22,1,.36,1),opacity .9s}
+.mar-nome span+span{color:#3DB4E0;transition-delay:.12s}
+.mar.chegou .mar-nome span{transform:none;opacity:1}
+.mar-onda{position:absolute;left:0;bottom:0;width:200%;min-width:1800px;display:block}
+.mar-onda.fundo{height:calc(var(--letra)*.34);fill:rgba(11,107,99,.62);animation:mar-onda 19s linear infinite reverse}
+.mar-onda.frente{height:calc(var(--letra)*.23);fill:#04241A;bottom:-1px;animation:mar-onda 13s linear infinite}
+.mar-navio{position:absolute;left:0;bottom:calc(var(--letra)*.07);width:calc(var(--letra)*.78);animation:mar-navio 46s linear -14s infinite}
+.mar-navio img{display:block;width:100%;height:auto;animation:mar-balanco 5s ease-in-out infinite}
+.mar:not(.andando) :is(.mar-onda,.mar-navio,.mar-navio img){animation-play-state:paused}
+@keyframes mar-onda{to{transform:translateX(-50%)}}
+@keyframes mar-navio{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
+@keyframes mar-balanco{0%,100%{transform:rotate(-1.6deg)}50%{transform:translateY(-4%) rotate(1.6deg)}}
+
+.rodape-base{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:20px clamp(20px,5vw,72px) 26px;background:#04241A;font-size:.84rem;color:rgba(191,230,211,.7)}
+.rodape-base nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.rodape-base a:hover{color:#3DB4E0}
+@media (max-width:800px){
+  .rodape-topo{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .rodape-marca,.rodape-topo>div:last-child{grid-column:1/-1}
+}
+@media (max-width:700px){
+  .mar{--letra:25vw}
+  .mar-nome{flex-direction:column;align-items:center;gap:0;line-height:.8;padding-top:.08em}
+}
+@media (prefers-reduced-motion:reduce){
+  .mar-nome span{transform:none;opacity:1;transition:none}
+  .mar :is(.mar-onda,.mar-navio,.mar-navio img){animation:none}
+  .mar-navio{left:62%}
+}

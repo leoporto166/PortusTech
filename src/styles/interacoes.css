@@ -1,0 +1,55 @@
+/* ═══ Botões e aberturas (página inicial e páginas de serviço) ═══
+   O :root na frente é de propósito: no build este arquivo carrega antes dos outros e perderia para eles. */
+
+/* Uma onda de cor sobe de baixo e preenche o botão; o ícone acompanha */
+:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao){--onda:#BFE6D3;--onda-texto:#04241A;position:relative;overflow:hidden;isolation:isolate;transition:color .35s,border-color .35s,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao)::before{content:"";position:absolute;z-index:-1;left:-10%;top:0;width:120%;height:150%;border-radius:50% 50% 0 0/36% 36% 0 0;background:var(--onda);transform:translateY(101%);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+:root .btn-contato{--onda:#006B3F;--onda-texto:#F3F8F5}
+:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa) svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+
+@media (hover:hover){
+  :root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao):hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.35);border-color:var(--onda)}
+  :root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao):hover::before{transform:translateY(-12%)}
+  :root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa):hover svg{transform:rotate(-12deg) scale(1.18)}
+  :root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn):hover,:root .pagina .pagina-botao:hover{color:var(--onda-texto)}
+}
+/* Teclado recebe o mesmo destaque */
+:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn):focus-visible,:root .pagina .pagina-botao:focus-visible{color:var(--onda-texto);outline:2px solid #3DB4E0;outline-offset:3px}
+:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao):focus-visible::before{transform:translateY(-12%)}
+:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao):active{transform:scale(.97);transition-duration:.12s}
+
+/* Abre e fecha deslizando */
+.recolhivel{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s linear .5s}
+.recolhivel>div{overflow:hidden;min-height:0}
+.recolhivel.aberto{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .45s .08s,visibility 0s}
+
+/* Abas dos planos: a marca desliza e o conteúdo entra de leve */
+:root .aba{position:relative}
+:root .aba.ativa{background:none;box-shadow:none}
+:root .aba-marca{position:absolute;inset:0;border-radius:999px;background:rgba(0,107,63,.55);box-shadow:0 0 24px rgba(0,107,63,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+:root .aba>b{position:relative;font-weight:inherit}
+[data-painel].ativo{animation:painel-entra .55s cubic-bezier(.22,1,.36,1)}
+@keyframes painel-entra{from{opacity:0;transform:translateY(18px)}}
+
+/* Perguntas frequentes */
+#perguntas{position:relative;z-index:2;background:#021a12;padding:clamp(24px,3vw,40px) clamp(20px,5vw,72px) clamp(72px,9vw,130px)}
+#perguntas .titulo-secao{margin-bottom:clamp(36px,5vw,64px)}
+#perguntas .faq{max-width:900px;margin:0 auto}
+#perguntas .faq p{color:#BFE6D3;font-size:1rem;line-height:1.7}
+.faq{border-top:1px solid rgba(243,248,245,.12)}
+.faq-item{border-bottom:1px solid rgba(243,248,245,.12)}
+.faq .faq-item h3{margin:0;font-size:inherit}
+.faq-item button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:22px 4px;background:none;border:0;color:#F3F8F5;font:600 1.45rem/1.15 'Cormorant Garamond',serif;text-align:left;cursor:pointer;transition:color .25s,padding .45s cubic-bezier(.22,1,.36,1)}
+.faq-item button:focus-visible{outline:2px solid #3DB4E0;outline-offset:2px;border-radius:8px}
+.faq-item button i{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(243,248,245,.25);transition:transform .5s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s}
+.faq-item button i::before,.faq-item button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:currentColor}
+.faq-item button i::after{transform:rotate(90deg);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.faq-item button[aria-expanded=true] i{transform:rotate(180deg);background:#006B3F;border-color:#1d9a67}
+.faq-item button[aria-expanded=true] i::after{transform:rotate(0)}
+.faq-item .recolhivel p{padding:0 58px 24px 4px;max-width:70ch}
+@media (hover:hover){.faq-item button:hover{color:#BFE6D3;padding-left:12px}}
+
+@media (prefers-reduced-motion:reduce){
+  .recolhivel,.recolhivel.aberto,[data-painel].ativo,.faq-item button,.faq-item button i,.faq-item button i::after{transition:none;animation:none}
+  :root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao),:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa,.btn-borda,.proj-modal-btn,.pagina-botao)::before,:root :is(.btn-wa,.btn-orcamento,.btn-contato,.btn-preco,.card-wa) svg{transition:none}
+}

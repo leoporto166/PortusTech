@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import PrecoCard from './PrecoCard.jsx';
 import SobMedida from './SobMedida.jsx';
 import Hospedagem from './Hospedagem.jsx';
@@ -20,6 +21,7 @@ function ListaPlanos({ planos }) {
 
 export default function Planos() {
   const [aba, setAba] = useState(0);
+  const parado = useReducedMotion();
   const paineis = [<ListaPlanos planos={SITES} />, <ListaPlanos planos={CARDAPIOS} />, <SobMedida />];
 
   return (
@@ -35,7 +37,14 @@ export default function Planos() {
             <div className="abas">
               {ABAS.map((nome, i) => (
                 <button key={nome} type="button" className={aba === i ? 'aba ativa' : 'aba'} onClick={() => setAba(i)}>
-                  {nome}
+                  {aba === i && (
+                    <motion.span
+                      className="aba-marca"
+                      layoutId="aba-marca"
+                      transition={parado ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 34 }}
+                    />
+                  )}
+                  <b>{nome}</b>
                 </button>
               ))}
             </div>

@@ -134,7 +134,7 @@
 #servicos{z-index:1;overflow:hidden;margin-top:calc(-1 * var(--curva));padding-top:calc(clamp(90px,11vw,160px) + var(--curva))}
 #faixa{position:sticky;top:min(0px,calc(100svh - max(720px,110vh)));z-index:1}
 #planos{z-index:2;border-radius:var(--curva) var(--curva) 0 0;background:var(--mar);box-shadow:0 0 0 1px rgba(243,248,245,.07),0 -28px 60px rgba(0,0,0,.5);overflow:hidden}
-#depoimentos,#contato,footer{position:relative;z-index:2}
+#depoimentos,#contato{position:relative;z-index:2}
 #depoimentos{background:#021a12}
 #contato{background:#021a12}
 @media (max-width:700px){

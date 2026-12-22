@@ -1,18 +1,14 @@
 import logo from '../../assets/logo-navio-verde.png';
 import LinkWhatsApp from '../components/LinkWhatsApp.jsx';
+import Perguntas from '../components/Perguntas.jsx';
+import Rodape from '../components/Rodape.jsx';
 import { PAGINAS, COMO } from './conteudo.jsx';
-
-const OUTRAS = [
-  ['criacao-de-sites', 'Criação de sites'],
-  ['cardapio-digital', 'Cardápio digital'],
-  ['sistemas-sob-medida', 'Sistemas sob medida'],
-  ['criacao-de-sites-goiania', 'Criação de sites em Goiânia'],
-];
 
 export default function Servico({ slug }) {
   const p = PAGINAS[slug];
   const mensagem = `Olá, vim pela página "${p.titulo}" do site da Portus Tech e quero um orçamento.`;
   return (
+    <>
     <main className="pagina">
       <a className="pagina-marca" href="/"><img src={logo} alt="" width="48" /><span>PORTUS <b>TECH</b></span></a>
       <h1>{p.titulo}</h1>
@@ -41,17 +37,10 @@ export default function Servico({ slug }) {
 
       <section>
         <h2>Perguntas frequentes</h2>
-        {p.perguntas.map(([pergunta, resposta]) => (
-          <div key={pergunta}><h3>{pergunta}</h3><p>{resposta}</p></div>
-        ))}
+        <Perguntas lista={p.perguntas} />
       </section>
-
-      <nav className="pagina-rodape" aria-label="Outras páginas">
-        <a href="/">Página inicial</a>
-        {OUTRAS.filter(([s]) => s !== slug).map(([s, nome]) => <a key={s} href={`/${s}/`}>{nome}</a>)}
-        <a href="/privacidade/">Privacidade</a>
-        <a href="/termos/">Termos</a>
-      </nav>
     </main>
+    <Rodape inicio="/" />
+    </>
   );
 }

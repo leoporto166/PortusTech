@@ -1,23 +1,2 @@
 #contato{padding-top:clamp(72px,10vw,130px);padding-bottom:clamp(72px,10vw,130px)}
 #contato h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.2rem,4.6vw,4rem);color:#F3F8F5;line-height:1.05;max-width:16ch;margin-bottom:20px}
-
-/* ── Rodapé ── */
-footer{background:#01130d;color:#BFE6D3;padding:64px clamp(20px,5vw,72px) 28px;font-size:.92rem;border-top:1px solid #0a3a30}
-.rodape-topo{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
-.rodape-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.24em;color:#F3F8F5}
-.rodape-logo span{color:#3DB4E0}
-.rodape-logo img{width:76px;height:auto}
-.rodape-frase{margin:20px 0;max-width:34ch;line-height:1.7;color:rgba(191,230,211,.75)}
-.rodape-selo{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(243,248,245,.15);font-size:.8rem;font-weight:600}
-footer h3{font-size:.95rem;color:#F3F8F5;margin-bottom:14px}
-footer ul{list-style:none}
-footer li a{display:inline-block;padding:6px 0;overflow-wrap:anywhere}
-footer a{color:rgba(191,230,211,.75);text-decoration:none;transition:color .2s}
-footer li a:hover,.rodape-base a:hover{color:#3DB4E0}
-.rodape-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(243,248,245,.1);font-size:.84rem;color:rgba(191,230,211,.6)}
-.rodape-base nav{display:flex;gap:24px}
-@media (max-width:800px){
-  footer{padding-top:48px}
-  .rodape-topo{grid-template-columns:1fr 1fr;gap:32px 20px}
-  .rodape-marca{grid-column:1/-1}
-}

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import logo from '../../assets/logo-navio-verde.png';
 import LinkWhatsApp from '../components/LinkWhatsApp.jsx';
+import { iniciarNavegacao } from '../navegacao.js';
 import './legal.css';
 
 export const EMAIL = 'portusstech@gmail.com';
@@ -45,4 +46,5 @@ export function renderizar(props) {
       <PaginaLegal {...props} />
     </StrictMode>
   );
+  iniciarNavegacao();
 }

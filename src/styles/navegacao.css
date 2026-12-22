@@ -1,0 +1,14 @@
+/* ═══ Rolagem suave e barra lateral própria (todas as páginas) ═══ */
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:clip}
+[tabindex="-1"]:focus{outline:none}
+
+.barra-rolagem{position:fixed;z-index:900;top:6px;bottom:6px;right:0;width:14px;touch-action:none;cursor:pointer}
+.barra-rolagem[hidden]{display:none}
+.barra-rolagem i{position:absolute;top:0;right:4px;width:4px;border-radius:99px;background:linear-gradient(180deg,#3DB4E0,#1d9a67);opacity:0;transition:opacity .45s ease,width .2s ease}
+.barra-rolagem.visivel i{opacity:.85}
+.barra-rolagem:hover i,.barra-rolagem.arrastando i{opacity:1;width:7px}
+@media (hover:none){.barra-rolagem{pointer-events:none}.barra-rolagem i{right:2px;width:3px}}

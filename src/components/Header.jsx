@@ -14,17 +14,32 @@ const SECOES = [
 
 export default function Header() {
   const [rolou, setRolou] = useState(false);
+  const [escondido, setEscondido] = useState(false);
 
   useEffect(() => {
-    const aoRolar = () => setRolou(window.scrollY > 24);
+    let ultimo = window.scrollY;
+    let parou = 0;
+    const aoRolar = () => {
+      const y = window.scrollY;
+      setRolou(y > 24);
+      clearTimeout(parou);
+      parou = setTimeout(() => setEscondido(false), 250); // parou de rolar: o header volta
+      if (y < 120) setEscondido(false);
+      else if (Math.abs(y - ultimo) < 8) return; // ignora tremidas do dedo
+      else setEscondido(y > ultimo);
+      ultimo = y;
+    };
     aoRolar();
     window.addEventListener('scroll', aoRolar, { passive: true });
-    return () => window.removeEventListener('scroll', aoRolar);
+    return () => {
+      clearTimeout(parou);
+      window.removeEventListener('scroll', aoRolar);
+    };
   }, []);
 
   return (
-    <header className={rolou ? 'topbar rolou' : 'topbar'}>
-      <a className="logo" href="#topo" aria-label="Portus Tech, início"><img src={logoNavio} alt="" />
+    <header className={`topbar${rolou ? ' rolou' : ''}${escondido ? ' escondido' : ''}`}>
+      <a className="logo" href="#topo" aria-label="Portus Tech, voltar ao topo"><img src={logoNavio} alt="" />
       </a>
       <nav className="menu" aria-label="Seções">
         {SECOES.map(({ id, nome }) => <a key={id} href={`#${id}`}>{nome}</a>)}

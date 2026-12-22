@@ -6,6 +6,7 @@ import Faixa from './components/Faixa.jsx';
 import Planos from './components/Planos/Planos.jsx';
 import Projetos from './components/Projetos/Projetos.jsx';
 import Depoimentos from './components/Depoimentos/Depoimentos.jsx';
+import Duvidas from './components/Duvidas.jsx';
 import Contato from './components/Contato.jsx';
 import Rodape from './components/Rodape.jsx';
 
@@ -20,6 +21,7 @@ export default function App() {
       <Planos />
       <Projetos />
       <Depoimentos />
+      <Duvidas />
       <Contato />
       <Rodape />
     </>
