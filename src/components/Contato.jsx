@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import LinkWhatsApp from './LinkWhatsApp.jsx';
 import IconeWhatsApp from './IconeWhatsApp.jsx';
 import { MSG_ORCAMENTO } from '../data/contato.js';
-import fotoNavio from '../../assets/fotos/navio-porto.jpg';
+import fotoNavio from '../../assets/fotos/navio-portus.jpg';
 
 export default function Contato() {
   const ref = useRef(null);

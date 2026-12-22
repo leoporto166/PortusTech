@@ -19,7 +19,10 @@ function ligarAncoras(lenis) {
     if (id === 'topo') { lenis.scrollTo(0, opcoes); return true; }
     const alvo = id && document.getElementById(id);
     if (!alvo) return false;
-    lenis.scrollTo(alvo, opcoes);
+    /* posição medida na hora: a guardada pelo Lenis fica velha quando a janela muda de tamanho */
+    lenis.resize();
+    const folga = parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0;
+    lenis.scrollTo(alvo.getBoundingClientRect().top + window.scrollY - folga, opcoes);
     /* quem navega pelo teclado continua a partir da seção */
     alvo.setAttribute('tabindex', '-1');
     alvo.focus({ preventScroll: true });
@@ -40,10 +43,7 @@ function ligarAncoras(lenis) {
   /* Quem chega de outra página em "/#planos": o React remonta a página e o navegador perde a posição */
   const id = location.hash.slice(1);
   if (id && id !== 'topo') {
-    const posicionar = () => {
-      lenis.resize(); // sem isto ele ainda acha que a página tem altura zero e volta ao topo
-      irPara(id, { immediate: true, force: true });
-    };
+    const posicionar = () => irPara(id, { immediate: true, force: true });
     if (document.readyState === 'complete') requestAnimationFrame(posicionar);
     else window.addEventListener('load', posicionar, { once: true });
   }

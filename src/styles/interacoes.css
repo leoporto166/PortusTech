@@ -31,6 +31,9 @@
 [data-painel].ativo{animation:painel-entra .55s cubic-bezier(.22,1,.36,1)}
 @keyframes painel-entra{from{opacity:0;transform:translateY(18px)}}
 
+/* "grátis" nos planos */
+.gratis{display:inline-block;margin-left:2px;padding:1px 9px;border-radius:99px;background:#BFE6D3;color:#04241A;font-size:.82em;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
 /* Perguntas frequentes */
 #perguntas{position:relative;z-index:2;background:#021a12;padding:clamp(24px,3vw,40px) clamp(20px,5vw,72px) clamp(72px,9vw,130px)}
 #perguntas .titulo-secao{margin-bottom:clamp(36px,5vw,64px)}

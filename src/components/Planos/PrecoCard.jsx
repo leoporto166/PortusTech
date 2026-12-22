@@ -1,4 +1,5 @@
 import LinkWhatsApp from '../LinkWhatsApp.jsx';
+import ItemPlano from './ItemPlano.jsx';
 
 export default function PrecoCard({ plano }) {
   return (
@@ -10,7 +11,7 @@ export default function PrecoCard({ plano }) {
       {plano.de && <p className="preco-riscado">{plano.de}</p>}
       <div className="preco">{plano.preco}<small>{plano.sufixo}</small></div>
       <ul>
-        {plano.itens.map((item) => <li key={item}>{item}</li>)}
+        {plano.itens.map((item) => <li key={item}><ItemPlano texto={item} /></li>)}
       </ul>
       <LinkWhatsApp className="btn-preco" mensagem={plano.mensagem}>Quero este plano</LinkWhatsApp>
     </div>

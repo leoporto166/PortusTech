@@ -1,5 +1,6 @@
 import logo from '../../assets/logo-navio-verde.png';
 import LinkWhatsApp from '../components/LinkWhatsApp.jsx';
+import ItemPlano from '../components/Planos/ItemPlano.jsx';
 import Perguntas from '../components/Perguntas.jsx';
 import Rodape from '../components/Rodape.jsx';
 import { PAGINAS, COMO } from './conteudo.jsx';
@@ -23,7 +24,7 @@ export default function Servico({ slug }) {
               <h3>{plano.nome}</h3>
               <p>{plano.descricao}</p>
               <p className="pagina-preco">{plano.preco}<small>{plano.sufixo}</small></p>
-              <ul>{plano.itens.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul>{plano.itens.map((item) => <li key={item}><ItemPlano texto={item} /></li>)}</ul>
               <LinkWhatsApp mensagem={plano.mensagem}>Quero este plano</LinkWhatsApp>
             </article>
           ))}

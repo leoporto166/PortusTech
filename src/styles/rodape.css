@@ -1,14 +1,14 @@
 /* ═══ Rodapé: o nome da empresa flutuando no mar (página inicial e páginas de serviço) ═══ */
 .rodape{position:relative;z-index:2;overflow:hidden;background:radial-gradient(ellipse 60% 42% at 50% 74%,rgba(61,180,224,.2),transparent 70%),linear-gradient(180deg,#021a12 0%,#04241A 35%,#0b4143 78%,#04241A 100%);color:#BFE6D3;padding-top:clamp(64px,8vw,120px);font-size:.92rem}
 .rodape .container{max-width:none;margin:0;padding:0 clamp(20px,5vw,72px)}
-.rodape-topo{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.2fr;gap:40px}
+.rodape-topo{display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 1fr max-content;gap:clamp(24px,3vw,40px)}
 .rodape-frase{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.1rem,3.4vw,3.2rem);line-height:1.02;color:#F3F8F5;max-width:15ch}
 .rodape-frase em{color:#3DB4E0}
 .rodape-resumo{margin:16px 0 20px;max-width:30ch;line-height:1.65;color:rgba(191,230,211,.8)}
 .rodape-selo{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid rgba(243,248,245,.18);font-size:.8rem;font-weight:600}
 .rodape h3{font-family:inherit;font-size:.95rem;font-weight:600;color:#F3F8F5;margin-bottom:14px}
 .rodape ul{list-style:none;padding:0;margin:0}
-.rodape li a{display:inline-block;padding:6px 0;overflow-wrap:anywhere;background:linear-gradient(#3DB4E0,#3DB4E0) 0 calc(100% - 4px)/0 1px no-repeat;transition:color .25s,background-size .4s cubic-bezier(.22,1,.36,1)}
+.rodape li a{display:inline-block;padding:6px 0;background:linear-gradient(#3DB4E0,#3DB4E0) 0 calc(100% - 4px)/0 1px no-repeat;transition:color .25s,background-size .4s cubic-bezier(.22,1,.36,1)}
 .rodape a{color:rgba(191,230,211,.8);text-decoration:none;transition:color .2s}
 .rodape li a:hover,.rodape li a:focus-visible{color:#F3F8F5;background-size:100% 1px}
 

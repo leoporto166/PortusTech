@@ -1,7 +1,7 @@
 import { SITES, CARDAPIOS } from '../data/planos.js';
 
 /* Textos das páginas de serviço. Os preços vêm de src/data/planos.js. */
-const HOSPEDAGEM = ['A hospedagem está incluída?', 'É um serviço mensal à parte: R$ 59,99 por mês, com HTTPS, monitoramento, até 2 pequenas alterações por mês e sem fidelidade.'];
+const HOSPEDAGEM = ['A hospedagem está incluída?', 'É um serviço mensal à parte: R$ 59,99 por mês, com HTTPS, monitoramento, até 2 pequenas alterações por mês e sem fidelidade. Nos planos Site Ultra e Cardápio Completo, a primeira mensalidade já está inclusa.'];
 
 const COMO = [
   'Você conta, numa conversa no WhatsApp, sobre o seu negócio e o que ele precisa.',

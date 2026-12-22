@@ -141,6 +141,8 @@
   #faixa{top:min(0px,calc(100svh - 640px))}
 }
 .contato-painel>img{object-position:50% 100%}
+/* no celular a foto é cortada dos lados: centraliza no nome pintado no navio */
+@media (max-width:700px){.contato-painel>img{object-position:37% 100%}}
 .contato-painel::after{background:linear-gradient(105deg,rgba(4,36,26,.93) 0%,rgba(4,44,32,.72) 48%,rgba(10,78,92,.32) 100%)}
 .contato-lado{padding:22px;border-radius:var(--raio);background:rgba(4,36,26,.55);border:1px solid rgba(243,248,245,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-self:start}
 @media (max-width:900px){
