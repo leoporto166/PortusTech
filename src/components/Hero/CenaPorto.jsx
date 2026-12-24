@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { temPlacaDeVideo } from '../../scene/assets.js';
 
 /** Capa com a cena 3D. O three.js é carregado à parte, para o texto aparecer primeiro. */
 export default function CenaPorto({ children }) {
@@ -36,9 +37,10 @@ export default function CenaPorto({ children }) {
       cena?.setScrollProgress(progresso);
     };
 
-    import('../../scene/createPortScene.js')
+    /* Sem placa de vídeo a cena não abre: nem baixa o three.js, fica o degradê com o nome */
+    (temPlacaDeVideo() ? import('../../scene/createPortScene.js') : Promise.resolve({}))
       .then(({ createPortScene }) => {
-        if (desmontado) return;
+        if (desmontado || !createPortScene) return;
         cena = createPortScene({ canvas, hero: heroRef.current });
         aoRolar();
         return cena?.pronto;

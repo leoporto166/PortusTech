@@ -1,6 +1,6 @@
-import fotoAllana from '../../assets/depoimentos/allana.jpg';
-import fotoJoao from '../../assets/depoimentos/joao.jpg';
-import fotoKaua from '../../assets/depoimentos/kaua.jpg';
+import fotoAllana from '../../assets/depoimentos/allana-120.webp';
+import fotoJoao from '../../assets/depoimentos/joao-120.webp';
+import fotoKaua from '../../assets/depoimentos/kaua-120.webp';
 
 export const DEPOIMENTOS = [
   {

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
-import fotoTelas from '../../assets/fotos/telas.jpg';
+import { FOTOS } from '../data/fotos.js';
 
 const FRASE = 'Todo negócio bom merece ser encontrado. A gente constrói o porto digital onde os seus clientes atracam.';
 
@@ -31,7 +31,8 @@ export default function Manifesto() {
       <div className="manifesto-painel">
         <div className="manifesto-foto" ref={foto}>
           <motion.img
-            src={fotoTelas}
+            {...FOTOS.telas}
+            sizes="(max-width:1099px) 90vw, 46vw"
             alt="Pessoa tocando um tablet entre celulares e tablets com telas verdes"
             loading="lazy"
             style={parado ? undefined : { y }}

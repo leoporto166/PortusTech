@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import logo from '../../assets/logo-navio-verde.png';
+import logo from '../../assets/logo-navio-verde-240.webp';
 import LinkWhatsApp from './LinkWhatsApp.jsx';
 import { MSG_ORCAMENTO } from '../data/contato.js';
 
@@ -46,7 +46,7 @@ function Mar() {
     <div className={`mar${chegou ? ' chegou' : ''}${visivel ? ' andando' : ''}`} ref={ref} aria-hidden="true">
       <p className="mar-nome"><span>Portus</span> <span>Tech</span></p>
       <Onda nome="fundo" />
-      <div className="mar-navio"><img src={logo} alt="" /></div>
+      <div className="mar-navio"><img src={logo} alt="" width="240" height="160" loading="lazy" /></div>
       <Onda nome="frente" />
     </div>
   );

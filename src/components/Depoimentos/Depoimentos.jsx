@@ -14,7 +14,7 @@ function CardDepoimento({ d, selecionado, onClick }) {
       <p className="dep-texto">"{d.texto}"</p>
       <div className="dep-autor">
         {d.foto
-          ? <img className="dep-avatar" src={d.foto} alt="" />
+          ? <img className="dep-avatar" src={d.foto} alt="" width="120" height="120" />
           : <div className="dep-avatar" style={{ background: d.cor }}>{d.avatar}</div>}
         <div>
           <p className="dep-nome">{d.nome}</p>

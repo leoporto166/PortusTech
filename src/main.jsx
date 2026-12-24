@@ -1,8 +1,7 @@
-import { StrictMode } from 'react';
-import { flushSync } from 'react-dom';
-import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { adiantarDownloads } from './scene/assets.js';
+import { montar } from './montar.jsx';
+import './styles/fontes.css';
 import './styles/base.css';
 import './styles/hero.css';
 import './styles/servicos.css';
@@ -18,11 +17,5 @@ import { iniciarNavegacao } from './navegacao.js';
 
 adiantarDownloads();
 
-/* flushSync: a página precisa estar montada antes de a navegação procurar a seção do endereço (/#planos) */
-const raiz = createRoot(document.getElementById('root'));
-flushSync(() => raiz.render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-));
+montar(<App />);
 iniciarNavegacao();

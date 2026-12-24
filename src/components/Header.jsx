@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import logoNavio from '../../assets/logo-navio-verde.png';
+import logoNavio from '../../assets/logo-navio-verde-240.webp';
 import LinkWhatsApp from './LinkWhatsApp.jsx';
 import IconeWhatsApp from './IconeWhatsApp.jsx';
 import { MSG_ORCAMENTO } from '../data/contato.js';
@@ -39,7 +39,7 @@ export default function Header() {
 
   return (
     <header className={`topbar${rolou ? ' rolou' : ''}${escondido ? ' escondido' : ''}`}>
-      <a className="logo" href="#topo" aria-label="Portus Tech, voltar ao topo"><img src={logoNavio} alt="" />
+      <a className="logo" href="#topo" aria-label="Portus Tech, voltar ao topo"><img src={logoNavio} alt="" width="240" height="160" />
       </a>
       <nav className="menu" aria-label="Seções">
         {SECOES.map(({ id, nome }) => <a key={id} href={`#${id}`}>{nome}</a>)}

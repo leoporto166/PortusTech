@@ -1,4 +1,4 @@
-import logo from '../../assets/logo-navio-verde.png';
+import logo from '../../assets/logo-navio-verde-240.webp';
 import LinkWhatsApp from '../components/LinkWhatsApp.jsx';
 import ItemPlano from '../components/Planos/ItemPlano.jsx';
 import Perguntas from '../components/Perguntas.jsx';
@@ -11,7 +11,7 @@ export default function Servico({ slug }) {
   return (
     <>
     <main className="pagina">
-      <a className="pagina-marca" href="/"><img src={logo} alt="" width="48" /><span>PORTUS <b>TECH</b></span></a>
+      <a className="pagina-marca" href="/"><img src={logo} alt="" width="48" height="32" /><span>PORTUS <b>TECH</b></span></a>
       <h1>{p.titulo}</h1>
       <p className="pagina-intro">{p.intro}</p>
       <LinkWhatsApp className="pagina-botao" mensagem={mensagem}>Pedir orçamento no WhatsApp</LinkWhatsApp>

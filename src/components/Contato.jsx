@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import LinkWhatsApp from './LinkWhatsApp.jsx';
 import IconeWhatsApp from './IconeWhatsApp.jsx';
 import { MSG_ORCAMENTO } from '../data/contato.js';
-import fotoNavio from '../../assets/fotos/navio-portus.jpg';
+import { FOTOS } from '../data/fotos.js';
 
 export default function Contato() {
   const ref = useRef(null);
@@ -16,7 +16,8 @@ export default function Contato() {
     <section id="contato" ref={ref}>
       <motion.div className="contato-painel" style={parado ? undefined : { scale }}>
         <motion.img
-          src={fotoNavio}
+          {...FOTOS.navio}
+          sizes="(max-width:1099px) 1076px, 100vw"
           alt=""
           loading="lazy"
           style={parado ? undefined : { y }}

@@ -39,7 +39,12 @@ export function baixar(nome) {
   return downloads[nome];
 }
 /* Sem placa de vídeo a cena 3D não abre, então não vale baixar os modelos. */
-function temPlacaDeVideo() {
+let placaDeVideo;
+export function temPlacaDeVideo() {
+  if (placaDeVideo === undefined) placaDeVideo = testarPlaca();
+  return placaDeVideo;
+}
+function testarPlaca() {
   const opcoes = { failIfMajorPerformanceCaveat: true };
   const tela = document.createElement('canvas');
   const gl = tela.getContext('webgl2', opcoes) || tela.getContext('webgl', opcoes);

@@ -1,9 +1,10 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import fotoSite from '../../assets/fotos/meu-site.jpg';
-import fotoCardapio from '../../assets/fotos/cardapio.jpg';
+import { FOTOS } from '../data/fotos.js';
 
-const fotoSistemas = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=72&auto=format';
+/* Largura que a foto ocupa na tela. As deitadas são cortadas no card em pé, então precisam de quase o dobro. */
+const EM_PE = '(max-width:1099px) 33vw, 18vw';
+const DEITADA = '(max-width:1099px) 62vw, 33vw';
 
 /* Trecho da rolagem em que as fotos trocam de lugar. Depois dele, os Planos sobem por cima. */
 const TROCA = [0.06, 0.29, 0.52];
@@ -32,9 +33,9 @@ export default function Faixa() {
   const sites = useFoto(p, [0.5, 0.78, 1], [1, 0.5, 0], [-5, 14, 7]);
   const sistemas = useFoto(p, [1, 0.5, 0], [0, 0.42, 0], [7, -4, -7]);
   const fotos = [
-    ['Cardápio digital', fotoCardapio, cardapio, fixa(0, 0, -8)],
-    ['Sites', fotoSite, sites, fixa(0.5, 1, -5)],
-    ['Sistemas', fotoSistemas, sistemas, fixa(1, 0, 7)],
+    ['Cardápio digital', FOTOS.cardapio, DEITADA, cardapio, fixa(0, 0, -8)],
+    ['Sites', FOTOS.meuSite, EM_PE, sites, fixa(0.5, 1, -5)],
+    ['Sistemas', FOTOS.graficos, DEITADA, sistemas, fixa(1, 0, 7)],
   ];
 
   return (
@@ -44,9 +45,9 @@ export default function Faixa() {
           <p>Do seu negócio</p>
           <p className="faixa-azul"><em>para o mundo</em></p>
         </div>
-        {fotos.map(([nome, src, anima, fixo]) => (
+        {fotos.map(([nome, foto, sizes, anima, fixo]) => (
           <motion.figure key={nome} className="faixa-card" style={parado ? fixo : anima}>
-            <img src={src} alt="" loading="lazy" />
+            <img alt="" loading="lazy" sizes={sizes} {...foto} />
             <figcaption>{nome}</figcaption>
           </motion.figure>
         ))}

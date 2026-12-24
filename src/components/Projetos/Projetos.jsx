@@ -21,10 +21,10 @@ function tamanhoAtual(largura) {
 
 /** Recalcula o tamanho do card conforme a largura da janela */
 function useTamanhoCard() {
-  const [tamanho, setTamanho] = useState(() =>
-    tamanhoAtual(typeof window !== 'undefined' ? window.innerWidth : 1200)
-  );
+  /* Começa igual ao HTML gravado no build (1200) e se ajusta assim que a página monta */
+  const [tamanho, setTamanho] = useState(() => tamanhoAtual(1200));
   useEffect(() => {
+    setTamanho(tamanhoAtual(window.innerWidth));
     let frame;
     const aoRedimensionar = () => {
       cancelAnimationFrame(frame);
@@ -74,7 +74,7 @@ function PlaceholderImg({ cor, titulo }) {
 /** Print do site ou, se ainda não houver, o ícone genérico */
 function Capa({ projeto }) {
   if (!projeto.imagem) return <PlaceholderImg cor={projeto.cor} titulo={projeto.titulo} />;
-  return <img className="proj-foto" src={projeto.imagem} alt={`Página inicial do site ${projeto.titulo}`} draggable="false" />;
+  return <img className="proj-foto" loading="lazy" sizes="(max-width:700px) 92vw, 610px" {...projeto.imagem} alt={`Página inicial do site ${projeto.titulo}`} draggable="false" />;
 }
 
 /** Modal que abre ao clicar num card */
